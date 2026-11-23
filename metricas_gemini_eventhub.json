@@ -1,0 +1,22 @@
+{
+  "gemini_base": {
+    "mensajes": 30,
+    "categoria_pct": 100.0,
+    "json_valido_pct": 100.0,
+    "esquema_correcto_pct": 100.0,
+    "id_pedido_pct": 100.0,
+    "evento_pct": 100.0,
+    "urgencia_pct": 60.0,
+    "latencia_media_segundos": 0.85
+  },
+  "gemini_ajustado": {
+    "mensajes": 30,
+    "categoria_pct": 100.0,
+    "json_valido_pct": 100.0,
+    "esquema_correcto_pct": 100.0,
+    "id_pedido_pct": 100.0,
+    "evento_pct": 100.0,
+    "urgencia_pct": 63.33,
+    "latencia_media_segundos": 1.29
+  }
+}

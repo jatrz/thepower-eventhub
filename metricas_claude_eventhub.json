@@ -1,0 +1,26 @@
+{
+  "modelo": "claude-sonnet-4-6",
+  "metodo": "few-shot (10 ejemplos) + prompt caching",
+  "mensajes_evaluados": 30,
+  "json_valido": 1.0,
+  "esquema_correcto": 1.0,
+  "categoria_correcta": 1.0,
+  "id_correcto": 1.0,
+  "evento_correcto": 1.0,
+  "urgencia_correcta": 0.9,
+  "latencia_media_segundos": 1.0085770342333331,
+  "tokens": {
+    "entrada": 1572,
+    "salida": 1174,
+    "creacion_cache": 1248,
+    "lectura_cache": 36192
+  },
+  "costes_usd": {
+    "entrada": 0.004716,
+    "salida": 0.01761,
+    "creacion_cache": 0.00468,
+    "lectura_cache": 0.0108576
+  },
+  "coste_total_usd": 0.0378636,
+  "coste_estimado_1000_mensajes_usd": 1.26212
+}

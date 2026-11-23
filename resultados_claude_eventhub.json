@@ -1,0 +1,512 @@
+[
+  {
+    "indice_test": 0,
+    "mensaje": "El evento cambió de fecha y no puedo ir. Es para ElectroFest, pedido EH-1015. La compra la hice con bastante antelación y ahora mis planes han cambiado. No sé si hay algún plazo para solicitar la devolución.",
+    "respuesta_texto": "{\"categoria\": \"devolucion\", \"id_pedido\": \"EH-1015\", \"evento\": \"ElectroFest\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "devolucion",
+      "id_pedido": "EH-1015",
+      "evento": "ElectroFest",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.42,
+    "tokens_entrada": 72,
+    "tokens_salida": 41,
+    "tokens_creacion_cache": 1248,
+    "tokens_lectura_cache": 0
+  },
+  {
+    "indice_test": 1,
+    "mensaje": "Hola buenas, el evento cambió de fecha y no puedo ir. Mi pedido es EH-1016 y el evento Festival Primavera. Gracias. Llevo varios días intentando solucionarlo y no encuentro una opción clara en mi cuenta. ¿Me podéis explicar qué pasos tengo que seguir?",
+    "respuesta_texto": "```json\n{\"categoria\": \"devolucion\", \"id_pedido\": \"EH-1016\", \"evento\": \"Festival Primavera\", \"urgencia\": \"media\"}\n```",
+    "prediccion": {
+      "categoria": "devolucion",
+      "id_pedido": "EH-1016",
+      "evento": "Festival Primavera",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.2483110269999997,
+    "tokens_entrada": 88,
+    "tokens_salida": 46,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 2,
+    "mensaje": "Buenas, necesito ayuda: el evento cambió de fecha y no puedo ir. Es del evento Festival Primavera. La compra la hice con bastante antelación y ahora mis planes han cambiado. No sé si hay algún plazo para solicitar la devolución.",
+    "respuesta_texto": "```json\n{\"categoria\": \"devolucion\", \"id_pedido\": null, \"evento\": \"Festival Primavera\", \"urgencia\": \"media\"}\n```",
+    "prediccion": {
+      "categoria": "devolucion",
+      "id_pedido": null,
+      "evento": "Festival Primavera",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.357,
+    "tokens_entrada": 74,
+    "tokens_salida": 41,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 3,
+    "mensaje": "Ola, el evento cambió de fecha y no puedo ir, pedido EH-1018. Llevo días esperando una solución y necesito respuesta urgente.",
+    "respuesta_texto": "```json\n{\"categoria\": \"devolucion\", \"id_pedido\": \"EH-1018\", \"evento\": null, \"urgencia\": \"alta\"}\n```",
+    "prediccion": {
+      "categoria": "devolucion",
+      "id_pedido": "EH-1018",
+      "evento": null,
+      "urgencia": "alta"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.002,
+    "tokens_entrada": 46,
+    "tokens_salida": 41,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 4,
+    "mensaje": "Perdon por escribir tan tarde. El evento cambió de fecha y no puedo ir. Además tengo dudas sobre el acceso a Rock Madrid.",
+    "respuesta_texto": "```json\n{\"categoria\": \"devolucion\", \"id_pedido\": null, \"evento\": \"Rock Madrid\", \"urgencia\": \"media\"}\n```",
+    "prediccion": {
+      "categoria": "devolucion",
+      "id_pedido": null,
+      "evento": "Rock Madrid",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.01,
+    "tokens_entrada": 40,
+    "tokens_salida": 38,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 5,
+    "mensaje": "Me equivoqué al escribir el titular. Es para Concierto de Luna, pedido EH-1040. Lo necesito para que otra persona pueda asistir sin problemas. No sé si el cambio tiene algún coste ni cuándo debería hacerlo.",
+    "respuesta_texto": "{\"categoria\": \"cambio_titular\", \"id_pedido\": \"EH-1040\", \"evento\": \"Concierto de Luna\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "cambio_titular",
+      "id_pedido": "EH-1040",
+      "evento": "Concierto de Luna",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.997,
+    "tokens_entrada": 71,
+    "tokens_salida": 43,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 6,
+    "mensaje": "Hola buenas, me equivoqué al escribir el titular. Mi pedido es EH-1041 y el evento Rock Madrid. Gracias. Lo necesito para que otra persona pueda asistir sin problemas. No sé si el cambio tiene algún coste ni cuándo debería hacerlo.",
+    "respuesta_texto": "{\"categoria\": \"cambio_titular\", \"id_pedido\": \"EH-1041\", \"evento\": \"Rock Madrid\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "cambio_titular",
+      "id_pedido": "EH-1041",
+      "evento": "Rock Madrid",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.914,
+    "tokens_entrada": 80,
+    "tokens_salida": 39,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 7,
+    "mensaje": "Buenas, necesito ayuda: me equivoqué al escribir el titular. Es del evento Rock Madrid.",
+    "respuesta_texto": "{\"categoria\": \"cambio_titular\", \"id_pedido\": null, \"evento\": \"Rock Madrid\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "cambio_titular",
+      "id_pedido": null,
+      "evento": "Rock Madrid",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.896,
+    "tokens_entrada": 31,
+    "tokens_salida": 34,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 8,
+    "mensaje": "Ola, me equivoqué al escribir el titular, pedido EH-1043. Queda muy poco para el evento, ¿me podéis ayudar rápido?",
+    "respuesta_texto": "{\"categoria\": \"cambio_titular\", \"id_pedido\": \"EH-1043\", \"evento\": null, \"urgencia\": \"alta\"}",
+    "prediccion": {
+      "categoria": "cambio_titular",
+      "id_pedido": "EH-1043",
+      "evento": null,
+      "urgencia": "alta"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.961,
+    "tokens_entrada": 51,
+    "tokens_salida": 37,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 9,
+    "mensaje": "Perdon por escribir tan tarde. Me equivoqué al escribir el titular. Además tengo dudas sobre el acceso a Festival Primavera.",
+    "respuesta_texto": "```json\n{\"categoria\": \"cambio_titular\", \"id_pedido\": null, \"evento\": \"Festival Primavera\", \"urgencia\": \"media\"}\n```",
+    "prediccion": {
+      "categoria": "cambio_titular",
+      "id_pedido": null,
+      "evento": "Festival Primavera",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.124,
+    "tokens_entrada": 42,
+    "tokens_salida": 42,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 10,
+    "mensaje": "Necesito comprobar el estado de mi compra. Es para Rock Madrid, pedido EH-1065.",
+    "respuesta_texto": "{\"categoria\": \"estado_pedido\", \"id_pedido\": \"EH-1065\", \"evento\": \"Rock Madrid\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "estado_pedido",
+      "id_pedido": "EH-1065",
+      "evento": "Rock Madrid",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.872,
+    "tokens_entrada": 31,
+    "tokens_salida": 39,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 11,
+    "mensaje": "Hola buenas, necesito comprobar el estado de mi compra. Mi pedido es EH-1066 y el evento Summer Beats. Gracias. En mi cuenta aparece información distinta de la que recibí por correo y no sé cuál es la correcta. Necesito saber si tengo las entradas aseguradas.",
+    "respuesta_texto": "{\"categoria\": \"estado_pedido\", \"id_pedido\": \"EH-1066\", \"evento\": \"Summer Beats\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "estado_pedido",
+      "id_pedido": "EH-1066",
+      "evento": "Summer Beats",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.899,
+    "tokens_entrada": 87,
+    "tokens_salida": 40,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 12,
+    "mensaje": "Buenas, necesito ayuda: necesito comprobar el estado de mi compra. Es del evento Festival Primavera.",
+    "respuesta_texto": "{\"categoria\": \"estado_pedido\", \"id_pedido\": null, \"evento\": \"Festival Primavera\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "estado_pedido",
+      "id_pedido": null,
+      "evento": "Festival Primavera",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.957,
+    "tokens_entrada": 35,
+    "tokens_salida": 37,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 13,
+    "mensaje": "Ola, necesito comprobar el estado de mi compra, pedido EH-1068. Queda muy poco para entrar al recinto y no tengo mis entradas. En mi cuenta aparece información distinta de la que recibí por correo y no sé cuál es la correcta. Necesito saber si tengo las entradas aseguradas.",
+    "respuesta_texto": "```json\n{\"categoria\": \"estado_pedido\", \"id_pedido\": \"EH-1068\", \"evento\": null, \"urgencia\": \"alta\"}\n```",
+    "prediccion": {
+      "categoria": "estado_pedido",
+      "id_pedido": "EH-1068",
+      "evento": null,
+      "urgencia": "alta"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.059,
+    "tokens_entrada": 91,
+    "tokens_salida": 42,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 14,
+    "mensaje": "Perdon por escribir tan tarde. Necesito comprobar el estado de mi compra. Además tengo dudas sobre el acceso a Summer Beats.",
+    "respuesta_texto": "```json\n{\"categoria\": \"estado_pedido\", \"id_pedido\": null, \"evento\": \"Summer Beats\", \"urgencia\": \"media\"}\n```",
+    "prediccion": {
+      "categoria": "estado_pedido",
+      "id_pedido": null,
+      "evento": "Summer Beats",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.948,
+    "tokens_entrada": 42,
+    "tokens_salida": 40,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 15,
+    "mensaje": "Necesito información sobre el acceso al recinto. Es para Rock Madrid, pedido EH-1080.",
+    "respuesta_texto": "{\"categoria\": \"info_evento\", \"id_pedido\": \"EH-1080\", \"evento\": \"Rock Madrid\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "info_evento",
+      "id_pedido": "EH-1080",
+      "evento": "Rock Madrid",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.888,
+    "tokens_entrada": 30,
+    "tokens_salida": 38,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 16,
+    "mensaje": "Hola buenas, necesito información sobre el acceso al recinto. Mi pedido es EH-1081 y el evento Concierto de Luna. Gracias.",
+    "respuesta_texto": "{\"categoria\": \"info_evento\", \"id_pedido\": \"EH-1081\", \"evento\": \"Concierto de Luna\", \"urgencia\": \"baja\"}",
+    "prediccion": {
+      "categoria": "info_evento",
+      "id_pedido": "EH-1081",
+      "evento": "Concierto de Luna",
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.967,
+    "tokens_entrada": 46,
+    "tokens_salida": 43,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 17,
+    "mensaje": "Buenas, necesito ayuda: necesito información sobre el acceso al recinto. Es del evento Concierto de Luna.",
+    "respuesta_texto": "{\"categoria\": \"info_evento\", \"id_pedido\": null, \"evento\": \"Concierto de Luna\", \"urgencia\": \"baja\"}",
+    "prediccion": {
+      "categoria": "info_evento",
+      "id_pedido": null,
+      "evento": "Concierto de Luna",
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.962,
+    "tokens_entrada": 35,
+    "tokens_salida": 38,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 18,
+    "mensaje": "Ola, necesito información sobre el acceso al recinto, pedido EH-1083. El evento es esta noche y necesito confirmarlo cuanto antes. Es la primera vez que asistimos a un evento de este tipo y tenemos varias dudas sobre la organización y las condiciones de acceso.",
+    "respuesta_texto": "{\"categoria\": \"info_evento\", \"id_pedido\": \"EH-1083\", \"evento\": null, \"urgencia\": \"alta\"}",
+    "prediccion": {
+      "categoria": "info_evento",
+      "id_pedido": "EH-1083",
+      "evento": null,
+      "urgencia": "alta"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.955,
+    "tokens_entrada": 76,
+    "tokens_salida": 36,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 19,
+    "mensaje": "Perdon por escribir tan tarde. Necesito información sobre el acceso al recinto. Además tengo dudas sobre el acceso a Summer Beats.",
+    "respuesta_texto": "{\"categoria\": \"info_evento\", \"id_pedido\": null, \"evento\": \"Summer Beats\", \"urgencia\": \"baja\"}",
+    "prediccion": {
+      "categoria": "info_evento",
+      "id_pedido": null,
+      "evento": "Summer Beats",
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.923,
+    "tokens_entrada": 41,
+    "tokens_salida": 35,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 20,
+    "mensaje": "Me aparece un cargo que no reconozco. Es para ElectroFest, pedido EH-1120.",
+    "respuesta_texto": "{\"categoria\": \"incidencia_pago\", \"id_pedido\": \"EH-1120\", \"evento\": \"ElectroFest\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "incidencia_pago",
+      "id_pedido": "EH-1120",
+      "evento": "ElectroFest",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.965,
+    "tokens_entrada": 32,
+    "tokens_salida": 44,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 21,
+    "mensaje": "Hola buenas, me aparece un cargo que no reconozco. Mi pedido es EH-1121 y el evento Summer Beats. Gracias. En la aplicación del banco veo un movimiento, pero la página de compra no confirma nada. Necesito saber si debo esperar o hacer algo más.",
+    "respuesta_texto": "{\"categoria\": \"incidencia_pago\", \"id_pedido\": \"EH-1121\", \"evento\": \"Summer Beats\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "incidencia_pago",
+      "id_pedido": "EH-1121",
+      "evento": "Summer Beats",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.085,
+    "tokens_entrada": 82,
+    "tokens_salida": 42,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 22,
+    "mensaje": "Buenas, necesito ayuda: me aparece un cargo que no reconozco. Es del evento ElectroFest.",
+    "respuesta_texto": "{\"categoria\": \"incidencia_pago\", \"id_pedido\": null, \"evento\": \"ElectroFest\", \"urgencia\": \"media\"}",
+    "prediccion": {
+      "categoria": "incidencia_pago",
+      "id_pedido": null,
+      "evento": "ElectroFest",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.948,
+    "tokens_entrada": 34,
+    "tokens_salida": 39,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 23,
+    "mensaje": "Ola, me aparece un cargo que no reconozco, pedido EH-1123. Me han cobrado y el evento es hoy, necesito ayuda urgente. Me preocupa que se haya realizado el cargo sin generar las entradas. He comprobado mi correo y mi cuenta, pero no encuentro ninguna confirmación.",
+    "respuesta_texto": "```json\n{\"categoria\": \"incidencia_pago\", \"id_pedido\": \"EH-1123\", \"evento\": null, \"urgencia\": \"alta\"}\n```",
+    "prediccion": {
+      "categoria": "incidencia_pago",
+      "id_pedido": "EH-1123",
+      "evento": null,
+      "urgencia": "alta"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.065,
+    "tokens_entrada": 85,
+    "tokens_salida": 44,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 24,
+    "mensaje": "Perdon por escribir tan tarde. Me aparece un cargo que no reconozco. Además tengo dudas sobre el acceso a Concierto de Luna.",
+    "respuesta_texto": "```json\n{\"categoria\": \"incidencia_pago\", \"id_pedido\": null, \"evento\": \"Concierto de Luna\", \"urgencia\": \"media\"}\n```",
+    "prediccion": {
+      "categoria": "incidencia_pago",
+      "id_pedido": null,
+      "evento": "Concierto de Luna",
+      "urgencia": "media"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.206,
+    "tokens_entrada": 43,
+    "tokens_salida": 45,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 25,
+    "mensaje": "Me gustaría trabajar con EventHub.",
+    "respuesta_texto": "```json\n{\"categoria\": \"otro\", \"id_pedido\": null, \"evento\": null, \"urgencia\": \"baja\"}\n```",
+    "prediccion": {
+      "categoria": "otro",
+      "id_pedido": null,
+      "evento": null,
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.968,
+    "tokens_entrada": 15,
+    "tokens_salida": 35,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 26,
+    "mensaje": "Hola buenas, me gustaría trabajar con EventHub. Gracias. Es la primera vez que utilizo vuestra plataforma y todavía no conozco bien cómo funciona. Me gustaría recibir una explicación sencilla.",
+    "respuesta_texto": "```json\n{\"categoria\": \"otro\", \"id_pedido\": null, \"evento\": null, \"urgencia\": \"baja\"}\n```",
+    "prediccion": {
+      "categoria": "otro",
+      "id_pedido": null,
+      "evento": null,
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.891,
+    "tokens_entrada": 66,
+    "tokens_salida": 35,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 27,
+    "mensaje": "Buenas, necesito ayuda: me gustaría trabajar con EventHub.",
+    "respuesta_texto": "```json\n{\"categoria\": \"otro\", \"id_pedido\": null, \"evento\": null, \"urgencia\": \"baja\"}\n```",
+    "prediccion": {
+      "categoria": "otro",
+      "id_pedido": null,
+      "evento": null,
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.952,
+    "tokens_entrada": 24,
+    "tokens_salida": 35,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 28,
+    "mensaje": "Ola, me gustaría trabajar con EventHub. Gracias.",
+    "respuesta_texto": "```json\n{\"categoria\": \"otro\", \"id_pedido\": null, \"evento\": null, \"urgencia\": \"baja\"}\n```",
+    "prediccion": {
+      "categoria": "otro",
+      "id_pedido": null,
+      "evento": null,
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 1.039,
+    "tokens_entrada": 23,
+    "tokens_salida": 35,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  },
+  {
+    "indice_test": 29,
+    "mensaje": "Perdon por escribir tan tarde. Me gustaría trabajar con EventHub. No sé si esta consulta corresponde al departamento de soporte o si existe otro canal de contacto. Os agradecería que me orientarais.",
+    "respuesta_texto": "{\"categoria\": \"otro\", \"id_pedido\": null, \"evento\": null, \"urgencia\": \"baja\"}",
+    "prediccion": {
+      "categoria": "otro",
+      "id_pedido": null,
+      "evento": null,
+      "urgencia": "baja"
+    },
+    "json_valido": true,
+    "latencia_segundos": 0.779,
+    "tokens_entrada": 59,
+    "tokens_salida": 30,
+    "tokens_creacion_cache": 0,
+    "tokens_lectura_cache": 1248
+  }
+]
