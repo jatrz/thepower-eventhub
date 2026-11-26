@@ -62,7 +62,7 @@ prompt | model | parser
 ```
 
 - **Prompt.** `ChatPromptTemplate` arma los mensajes. El mensaje de sistema incluye el texto de `data/policies.md`. El mensaje humano es la pregunta. Las políticas se fijan con `prompt.partial(policies=...)` antes del pipe, porque en esta versión `RunnableSequence` no tiene `.partial()`.
-- **Model.** `ChatOpenAI` con `temperature` 1. Si `OPENAI_MODEL` está definido, se usa ese modelo. Si no, se usa el modelo por defecto del cliente.
+- **Model.** `ChatOpenAI` sin `temperature`. Si `OPENAI_MODEL` está definido, se usa ese modelo. Si no, se usa el modelo por defecto del cliente.
 - **Parser.** `StrOutputParser` convierte el mensaje final del modelo en un `str`.
 
 En el paso 2 el prompt añade `MessagesPlaceholder("history")` y la cadena se envuelve con `RunnableWithMessageHistory`. La composición visible sigue siendo `prompt | model | parser`.
@@ -213,7 +213,7 @@ La redacción exacta depende del modelo. Contrasta la respuesta con `data/polici
 - El historial guarda solo la pregunta y la respuesta final, hasta 10 mensajes.
 - El catálogo y los pedidos son JSON locales. No hay API ni autenticación de usuarios.
 - `buscar_eventos` no hace búsqueda parcial ni por nombre. Filtra por ciudad y categoría.
-- La temperatura del modelo es 1, así que dos ejecuciones pueden redactar distinto. Los datos no deben variar respecto de los ficheros.
+- No se fija `temperature`. Dos ejecuciones pueden redactar distinto. Los datos no deben variar respecto de los ficheros.
 - `RunnableWithMessageHistory` está obsoleto en LangChain reciente. Se mantiene porque el ejercicio lo pide.
 - La reserva `reservar_entradas(id_evento, cantidad)` ya existe como mejora opcional en `paso3_entradas.py`. No descuenta plazas hasta que el usuario confirma en un mensaje posterior con `confirmo`, `sí` o `sí, confirmo`. No está conectada a `app.py` ni al paso 3.
 - Posibles mejoras: persistir sesiones, confirmar la reserva sin depender de que el modelo vuelva a llamar a la herramienta, y añadir una forma de deshacer una reserva de prueba en `data/events.json`.

@@ -8,17 +8,20 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from dotenv import load_dotenv
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+POLICIES_PATH = PROJECT_ROOT / "data" / "policies.md"
+DEFAULT_OPENAI_MODEL = "gpt-6-luna"
+
+# Antes de importar clientes que leen el entorno y antes de cualquier getenv.
+load_dotenv(PROJECT_ROOT / ".env")
+
 from langchain_core.chat_history import BaseChatMessageHistory
 from langchain_core.messages import BaseMessage
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import Runnable
 from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_openai import ChatOpenAI
-
-PROJECT_ROOT = Path(__file__).resolve().parent
-POLICIES_PATH = PROJECT_ROOT / "data" / "policies.md"
-
-load_dotenv(PROJECT_ROOT / ".env")
 
 MAX_HISTORY_MESSAGES = 10
 EXIT_COMMAND = "salir"
@@ -37,12 +40,14 @@ def load_policies(path: Path = POLICIES_PATH) -> str:
 
 
 def build_model() -> ChatOpenAI:
-    """Cliente ChatOpenAI. Usa OPENAI_MODEL si está definido."""
-    model_name = os.getenv("OPENAI_MODEL")
-    kwargs: dict = {"temperature": 1}
-    if model_name:
-        kwargs["model"] = model_name
-    return ChatOpenAI(**kwargs)
+    """Cliente ChatOpenAI. El modelo sale de OPENAI_MODEL en .env.
+
+    Si la variable no está definida, se usa gpt-6-luna. No se envía
+    temperature: varios modelos recientes la rechazan o solo aceptan el valor 1.
+    """
+    load_dotenv(PROJECT_ROOT / ".env")
+    model_name = (os.getenv("OPENAI_MODEL") or "").strip() or DEFAULT_OPENAI_MODEL
+    return ChatOpenAI(model=model_name)
 
 
 def build_parser() -> StrOutputParser:

@@ -1,0 +1,46 @@
+Script started on 2026-11-26 18:29:57+01:00 [COMMAND="python -u paso3.py" TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="125" LINES="18"]
+Paso 3. Políticas, memoria y herramientas.
+Escribe una pregunta. Escribe 'salir' para terminar.
+Sesión: consola
+
+Tú: ¿Cuál es la política de devoluciones?
+EventHub: La política de devoluciones es esta:
+
+- Se puede solicitar la devolución hasta 7 días naturales antes del evento.
+- La entrada debe estar sin usar y el pedido debe figurar como confirmado.
+- EventHub retiene una comisión de gestión de 2 EUR por entrada devuelta.
+- No se aceptan devoluciones el mismo día del evento ni después de que haya empezado.
+
+Tú: Busca conciertos en Valencia.
+EventHub: He encontrado estos conciertos en Valencia:
+
+- Noche Indie en la Marina — 28 EUR — disponibilidad: 180
+- Valencia Jazz al Atardecer — 35 EUR — disponibilidad: 95
+- Electro Beach Festival — 55 EUR — disponibilidad: 420
+- Clásicos en el Palau — 42 EUR — disponibilidad: 60
+- Rock en la Ribera — 22 EUR — disponibilidad: 248
+
+Si quieres, te digo cuál es el más barato o el de próxima fecha.
+
+Tú: ¿Y el más barato de esos?
+EventHub: El más barato de esos es **Rock en la Ribera**, por **22 EUR**.
+
+Tú: Quiero consultar el pedido PED-1001. Mi email es incorrecto@correo-ficticio.test
+EventHub: El email no coincide con el pedido indicado. No se puede mostrar ningún dato del pedido.
+
+Tú: Quiero consultar el pedido PED-1001. Mi email es ana.ejemplo@correo-ficticio.test
+EventHub: El pedido **PED-1001** está **confirmado**.
+
+Tú: ¿Qué eventos habíamos encontrado antes?
+EventHub: Habíamos encontrado estos eventos en Valencia:
+
+- Noche Indie en la Marina — 28 EUR — disponibilidad: 180
+- Valencia Jazz al Atardecer — 35 EUR — disponibilidad: 95
+- Electro Beach Festival — 55 EUR — disponibilidad: 420
+- Clásicos en el Palau — 42 EUR — disponibilidad: 60
+- Rock en la Ribera — 22 EUR — disponibilidad: 248
+
+Tú: salir
+Hasta luego.
+
+Script done on 2026-11-26 18:31:25+01:00 [COMMAND_EXIT_CODE="0"]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -52,6 +53,23 @@ class CommonTests(unittest.TestCase):
         self.assertEqual(len(first.messages), 10)
         self.assertEqual(first.messages[0].content, "pregunta-3")
         self.assertEqual(second.messages, [])
+
+    def test_modelo_usa_openai_model_sin_temperature(self) -> None:
+        with (
+            patch("common.load_dotenv"),
+            patch.dict(os.environ, {"OPENAI_MODEL": "gpt-6-luna"}, clear=False),
+        ):
+            model = common.build_model()
+        self.assertEqual(model.model_name, "gpt-6-luna")
+        self.assertIsNone(model.temperature)
+        self.assertTrue(model.profile["tool_calling"])
+        self.assertIsNotNone(model.bind_tools(paso3.TOOLS))
+
+        with patch("common.load_dotenv"), patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("OPENAI_MODEL", None)
+            fallback = common.build_model()
+        self.assertEqual(fallback.model_name, "gpt-6-luna")
+        self.assertIsNone(fallback.temperature)
 
     def test_run_chat_sale_sin_llamar_al_modelo(self) -> None:
         calls: list[str] = []
