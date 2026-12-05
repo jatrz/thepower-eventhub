@@ -1,0 +1,36 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	preparar_entrada(preparar_entrada)
+	chatbot(chatbot)
+	herramientas(herramientas)
+	consolidar(consolidar)
+	sintetizar_voz(sintetizar_voz)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> preparar_entrada;
+	chatbot -.-> consolidar;
+	chatbot -.-> herramientas;
+	chatbot -.-> investigar\3aplanificar;
+	consolidar -.-> __end__;
+	consolidar -.-> sintetizar_voz;
+	herramientas --> chatbot;
+	investigar\3asintetizar --> consolidar;
+	preparar_entrada -.-> chatbot;
+	preparar_entrada -.-> consolidar;
+	sintetizar_voz --> __end__;
+	subgraph investigar
+	investigar\3aplanificar(planificar)
+	investigar\3abuscar_web(buscar_web)
+	investigar\3avalidar_resultados(validar_resultados)
+	investigar\3asintetizar(sintetizar)
+	investigar\3abuscar_web --> investigar\3avalidar_resultados;
+	investigar\3aplanificar --> investigar\3abuscar_web;
+	investigar\3avalidar_resultados --> investigar\3asintetizar;
+	end
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

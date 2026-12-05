@@ -17,7 +17,7 @@ import sys
 import uuid
 from typing import Any
 
-from graphs.v2_chatbot import ErrorConfiguracion, cargar_entorno
+from graphs.v2_chatbot import ErrorConfiguracion, cargar_entorno_historico
 from observability.dataset import CASOS, NOMBRE_DATASET
 from observability.evaluacion import (
     NOMBRE_DETERMINISTA,
@@ -256,7 +256,7 @@ def _valores_entorno() -> dict[str, str]:
 
 def preparar_entorno_langsmith() -> str:
     """Carga .env, limpia la caché de LangSmith y exige trazado por entorno."""
-    cargar_entorno()
+    cargar_entorno_historico()
     from langsmith.utils import get_env_var, tracing_is_enabled
 
     get_env_var.cache_clear()

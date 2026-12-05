@@ -14,7 +14,7 @@ from __future__ import annotations
 import sys
 from dataclasses import dataclass
 
-from graphs.v2_chatbot import RAIZ_PROYECTO, ErrorConfiguracion, leer_politicas
+from graphs.v2_chatbot import RAIZ_PROYECTO, ErrorConfiguracion, cargar_entorno_historico, leer_politicas
 
 NOMBRE_PROMPT = "eventhub-sistema"
 ETIQUETA_PRODUCCION = "production"
@@ -320,6 +320,7 @@ def comprobar_remoto() -> dict[str, object]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    cargar_entorno_historico()
     argumentos = list(sys.argv[1:] if argv is None else argv)
     comando = argumentos[0] if argumentos else "comprobar"
     try:

@@ -27,6 +27,7 @@ from openai import (
 RAIZ_PROYECTO = Path(__file__).resolve().parents[1]
 RUTA_POLITICAS = RAIZ_PROYECTO / "data" / "policies.md"
 RUTA_ENV = RAIZ_PROYECTO / ".env"
+RUTA_ENV_HISTORICO = RAIZ_PROYECTO / ".env2"
 ENV_VISIBLE = ".env"
 
 NODO_CHATBOT = "chatbot"
@@ -74,10 +75,10 @@ def _invalidar_cache_langsmith() -> None:
 
 
 def cargar_entorno() -> None:
-    """Carga ``.env`` desde la raíz del proyecto sin pisar variables ya exportadas.
+    """Carga solo ``.env``. S12 no importa credenciales históricas.
 
     LangSmith memoriza ``LANGSMITH_TRACING`` en la primera lectura. Si un import
-    la hace antes de cargar ``.env``, el trazado quedaría apagado aunque las
+    la hace antes de cargar el entorno, el trazado quedaría apagado aunque las
     variables estén escritas. Invalidar esa caché aquí basta: no hace falta un
     callback en el grafo.
     """
@@ -85,9 +86,21 @@ def cargar_entorno() -> None:
     _invalidar_cache_langsmith()
 
 
+def cargar_entorno_historico() -> None:
+    """Carga ``.env`` y completa con ``.env2`` las variables que falten.
+
+    Reservado a V2, V3 PostgreSQL y la observabilidad histórica cuando se
+    ejecutan de forma explícita. No pisa variables ya exportadas ni valores de
+    ``.env``. S12 no debe llamar a esta función.
+    """
+    cargar_entorno()
+    load_dotenv(RUTA_ENV_HISTORICO, override=False)
+    _invalidar_cache_langsmith()
+
+
 def leer_configuracion() -> tuple[str, str]:
     """Lee la clave y el modelo. No imprime sus valores."""
-    cargar_entorno()
+    cargar_entorno_historico()
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
     modelo = os.getenv("OPENAI_MODEL", "").strip()
     problemas: list[str] = []

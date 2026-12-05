@@ -1,14 +1,197 @@
-# thepower-eventhub — LangGraph
+# EventHub — Multimodal & Deep Research
 
-Implementación LangGraph del repositorio unificado `thepower-eventhub`. La rama de esta entrega es `feat/langfuse_y_smith`. No es `feat/langs` ni `feat/langgraph`: parte del trabajo de LangGraph y añade Langfuse y LangSmith. La configuración común (`.gitignore` y `.env.example`) está en `main`. La otra implementación está en `feat/langchain`.
+Asistente local de práctica con LangGraph, Gemini en Vertex AI, imágenes, audio, investigación web y memoria PostgreSQL. La rama actual es `feat/multimodal-deep-research`. La [documentación de S12](#s12-multimodal-y-deep-research) y el [informe de cierre](evidencias/s12/cierre_s12.md) distinguen las demostraciones reales de las pruebas offline.
 
 ## Entrega
 
-Lo que se entrega es la rama completa `feat/langfuse_y_smith` y el informe [evidencias/langfuseysmith_ENTREGABLE.pdf](evidencias/langfuseysmith_ENTREGABLE.pdf). El PDF resume Langfuse y LangSmith. El código, las pruebas, las capturas de `evidencias/` y este README están en esa misma rama.
+S12 conserva el trabajo anterior de V1–V4 y S5/S6. El informe histórico de Langfuse y LangSmith está en [evidencias/s6/langfuseysmith_ENTREGABLE.pdf](evidencias/s6/langfuseysmith_ENTREGABLE.pdf); aquella entrega correspondía a `feat/langfuse_y_smith`. La documentación histórica posterior a S12 describe esa evolución, no la configuración de proveedores de S12.
 
 Asistente de práctica para consultar eventos, pedidos y políticas de EventHub. El proyecto reconstruye ese asistente con LangGraph, de un grafo por reglas hasta un chatbot con modelo de lenguaje, memoria y herramientas.
 
 No está conectado a una plataforma real de venta de entradas. Los eventos, pedidos y políticas son datos locales de demostración. PostgreSQL, cuando se usa, solo persiste el estado de la conversación de LangGraph.
+
+## S12: Multimodal y Deep Research
+
+### Objetivo y arquitectura
+
+S12 integra texto, imagen y audio en una conversación persistente y permite investigar cuestiones externas relacionadas. Es un grafo independiente en [graphs/s12/](graphs/s12/); no modifica el enrutamiento de V1–V4 ni depende del repositorio RAG.
+
+| Capa | Implementación |
+|---|---|
+| Interfaz | Gradio 6.33.0, cuatro pestañas en [ui/app.py](ui/app.py): Chat multimodal, Deep Research, Pipeline, Memoria y sesión |
+| Estado y orquestación | `EstadoS12`, `StateGraph`, subgrafo compilado, `PostgresSaver` |
+| Modelo y STT/visión | Adaptador Gemini de `google-genai` en Vertex AI; clientes diferidos hasta una llamada |
+| TTS | Google Cloud Text-to-Speech; MP3 de la misma `respuesta_texto` mostrada en el chat |
+| Búsqueda | Tavily, con búsquedas paralelas y validación local de resultados/citas |
+| Catálogo y pedidos | Herramientas originales `buscar_eventos` y `consultar_pedido`; JSON locales de demostración |
+| Persistencia | PostgreSQL 16 independiente en `127.0.0.1:5436`, contenedor `eventhub-s12-db` |
+
+El flujo real está en [grafo.py](graphs/s12/grafo.py). `START → preparar_entrada` permite continuar a `chatbot` o ir a `consolidar` si la entrada falla. `chatbot` puede ir a `herramientas`, `investigar` o `consolidar`; **herramientas vuelve a chatbot**, no a consolidar. `investigar` contiene `planificar → buscar_web → validar_resultados → sintetizar` y termina en consolidar. `consolidar` va directamente a `END` sin audio, o a `sintetizar_voz → END` con audio.
+
+![Grafo S12 compilado](evidencias/s12/grafo.svg)
+
+Fuente de verdad: `get_graph(xray=True).draw_mermaid()`. [diagrams/s12_graph.mmd](diagrams/s12_graph.mmd), [grafo.mmd](evidencias/s12/grafo.mmd), SVG y PNG se contrastan con todas sus aristas y condiciones. Las líneas discontinuas representan decisiones condicionales. SVG y PNG comparten el recorrido de las aristas para que una conexión que salta nodos no parezca conectar cajas intermedias. Los saltos y retornos laterales usan carriles y puertos separados, sin tramos superpuestos; las flechas SVG usan el mismo color temático que las líneas.
+
+### Texto, imagen, audio y herramientas
+
+- `preparar_entrada` normaliza texto, imagen y/o audio, determina la modalidad y reinicia solo las métricas del turno.
+- Visión devuelve evento, fecha, recinto y pedido; las ausencias permanecen `null`. La evidencia estructurada se acumula con su turno de origen, sin bytes de imagen en el estado. **Extraído de una imagen no equivale a verificado.**
+- STT transcribe con Gemini. La transcripción se incorpora al mensaje; un fallo no se sustituye por una transcripción ficticia.
+- TTS se ejecuta únicamente si la entrada incluye audio. Su fallo conserva la respuesta escrita y registra el error. La entrada puede subirse como archivo cuando el navegador no dispone de micrófono.
+- `buscar_eventos(ciudad, categoria)` filtra el catálogo original por ciudad/categoría; no filtra por recinto ni lo devuelve. `consultar_pedido(id_pedido, email)` exige coincidencia de los dos datos; no revela el correo registrado.
+- El prompt incluye la fecha actual del servidor y clasifica las fechas devueltas por el catálogo como pasadas, de hoy o próximas. El stock estático no confirma venta actual. Esta corrección no altera el catálogo ni reescribe respuestas históricas.
+
+### Deep Research y errores
+
+`solicitar_investigacion` es una señal de enrutamiento, no una herramienta ejecutada en `ToolNode`. El subgrafo planifica cuestiones públicas, busca en paralelo, conserva título/URL/extracto válido y sintetiza un informe con URLs realmente recuperadas. Se eliminan enlaces no recuperados y se informa de datos no verificados.
+
+Sin Tavily, ante un plan inválido, falta de resultados, límites, errores o citas inválidas, el resultado es parcial o bloqueado, con errores y límites visibles. `completa` significa que el proceso técnico terminó, **no** que todas las afirmaciones estén verificadas de forma absoluta. Las fuentes tienen distinta autoridad y actualidad; no se comprueban en vivo reservas, cotizaciones ni meteorología futura.
+
+### Límites efectivos
+
+Comprobados en [limites.py](graphs/s12/limites.py), [entrada.py](graphs/s12/entrada.py), [comun.py](multimodal/comun.py) y [privacidad.py](graphs/s12/privacidad.py):
+
+| Recurso | Límite / alcance real |
+|---|---|
+| Plan | 3–5 subpreguntas; máximo 5 búsquedas y 5 resultados por búsqueda |
+| Búsquedas | Timeout solicitado de 15 s por búsqueda; presupuesto de investigación de 90 s |
+| Generación | Máximo 8 llamadas generativas por turno, incluyendo visión/STT/plan/síntesis; 4 rondas de herramientas |
+| Grafo | `recursion_limit=30` |
+| Imagen | 7 MiB; PNG, JPEG o WebP según MIME/extensión |
+| Audio | 10 MiB; WAV, MP3, WebM o M4A según MIME/extensión |
+| Duración de audio | 60 s comprobados **solo para WAV**; los otros formatos no tienen una comprobación local equivalente |
+| Consultas externas | Máximo 400 caracteres; sin URL, correo, teléfono, pedido o credenciales reconocidos |
+| Resultados | URL HTTP(S) sin credenciales y de hasta 500 caracteres; extracto de hasta 1200 caracteres; deduplicación de URLs |
+
+El presupuesto se comprueba en el subgrafo y acota la espera de búsquedas; no interrumpe de forma dura una llamada generativa ya iniciada. Cancelar un futuro tampoco detiene necesariamente un hilo de proveedor en curso. La comprobación local de formatos no es un análisis universal del contenido.
+
+### Memoria e instrumentación
+
+`PostgresSaver` conserva mensajes, evidencia visual y estado por `thread_id` con prefijo `s12-`. Recuperar usa `get_state`, no `invoke`: no repite proveedores ni modifica la conversación. `POSTGRES_URI` y `eventhub_postgres_demo` son históricos, independientes de S12.
+
+La ruta reconoce `investigar` si sus nodos internos se ejecutaron. El padre no recibe una latencia inventada: las barras y su suma usan los nodos medidos, sumando también ejecuciones repetidas de chatbot. Se muestran por separado tiempo de pared del turno, suma de nodos, pared de búsquedas paralelas y suma individual de búsquedas. Los contadores de proveedores se conservan.
+
+La misma interpretación se aplica al presentar checkpoints antiguos, **sin reescribir sus trazas**. En turnos nuevos la pared se persiste desde el comienzo de `preparar_entrada` hasta el final del último nodo, incluidos los intervalos entre nodos. En checkpoints anteriores que no guardaron ese valor se muestra «No disponible», nunca el tiempo de búsqueda en su lugar.
+
+Se volvieron a leer los 12 checkpoints del hilo FIB `s12-1447790c-239d-4544-a2ff-d831921391b5`: ninguno contiene `traza_ultimo_turno.duracion_total_s`. La prueba offline verifica ahora la recuperación exacta de ese campo desde PostgreSQL en otro proceso, además de su persistencia en checkpoints de texto, audio e investigación con dobles locales.
+
+### Configuración, instalación y ejecución
+
+Entorno validado: Python 3.14 y dependencias de [requirements.txt](requirements.txt). Desde la raíz del repositorio en Linux/WSL:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+# Editar .env localmente; nunca versionar claves ni credenciales.
+```
+
+S12 lee solo `.env`. `.env2` conserva variables históricas y se carga únicamente desde los puntos de entrada históricos explícitos. Proporciona un archivo ADC externo al repositorio, con permisos adecuados para Vertex AI y Cloud TTS en el proyecto seleccionado; configura su ruta en `GOOGLE_APPLICATION_CREDENTIALS`. No copies el JSON de credenciales a evidencias ni modifiques la configuración global de gcloud para ejecutar este proyecto.
+
+| Variable | Uso |
+|---|---|
+| `VERTEX_PROJECT`, `VERTEX_LOCATION`, `VERTEX_MODEL` | Proyecto, ubicación y modelo Gemini de Vertex |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Ruta local al ADC existente, fuera de Git |
+| `GOOGLE_CLOUD_QUOTA_PROJECT` | Proyecto de cuota; por defecto, el proyecto Vertex |
+| `EVENTHUB_S12_POSTGRES_URI` | Conexión PostgreSQL de S12; contiene credenciales y no debe mostrarse |
+| `POSTGRES_S12_PASSWORD` | Contraseña local utilizada por Compose |
+| `TAVILY_API_KEY` | Búsqueda externa; ausente implica resultado parcial |
+| `TTS_VOICE`, `TTS_LANGUAGE` | Voz/idioma; valores predeterminados `es-ES-Neural2-B` y `es-ES` |
+| `EVENTHUB_S12_LANGSMITH`, `EVENTHUB_S12_LANGFUSE` | Mantener `false`; S12 no añade un exportador Langfuse. LangSmith está bloqueado por defecto al ejecutar turnos |
+
+Arranque habitual:
+
+```bash
+docker compose -p thepower-eventhub-s12 up -d
+source .venv/bin/activate
+python -m ui.app
+```
+
+URL local: [http://127.0.0.1:7860](http://127.0.0.1:7860). `share=False`, sin publicación pública. El arranque habitual inicializa el esquema de checkpoints si hace falta y genera los diagramas locales; no ejecuta un turno. En este cierre se reutilizó el esquema existente sin ejecutar `setup`.
+
+Regeneración offline de diagramas:
+
+```bash
+python -m graphs.s12
+python -c "from ui.app import guardar_diagrama; guardar_diagrama()"
+```
+
+### Interfaz y privacidad
+
+Se mantienen los cuatro ámbitos, los temas oscuro/claro y el ancho máximo de 1280 px. Arrastra la esquina inferior derecha del historial para variar únicamente su altura: mínimo interno de 230 px, sin máximo ligado a la ventana después de redimensionar. El botón circular restaura la altura inicial. La selección se mantiene al cambiar de tema/pestaña; la página crece, los controles bajan y la multimedia no se estira. Sigue disponible el scroll interno.
+
+Imágenes, transcripciones, políticas y resultados web se tratan como datos, no como instrucciones. Las consultas externas se filtran antes de buscar; las citas y URLs se validan localmente. Estas medidas reducen riesgos, pero no garantizan inmunidad frente a toda inyección ni detectan toda información privada. No usar documentos o grabaciones personales como evidencias de entrega.
+
+`.env`, `.env2`, `.venv`, `var/`, cachés y `evidencias/s12/validacion_tema/` quedan fuera de Git. La última carpeta se conserva localmente como material auxiliar. No hay autenticación: conocer un `thread_id` no autentica ni autoriza a un usuario. PostgreSQL y Gradio escuchan en loopback; la lectura explícita de archivos por Gradio se limita a evidencias de S12 y audios de salida, no a toda la raíz del proyecto.
+
+### Demostración funcional y evidencias
+
+Las cinco primeras capturas manuales se conservan byte a byte. La captura 05 definitiva fue sustituida y revisada visualmente por el usuario; la versión anterior se conserva en `historico/`. La imagen auxiliar del navegador integrado no se usa como evidencia definitiva.
+
+| Captura | Qué acredita |
+|---|---|
+| [01: imagen y memoria](evidencias/s12/capturas/01_entrada_multimodal_y_memoria.png) | Tres turnos: extracción de entrada ficticia, catálogo/precio 28 EUR y recuerdo de pedido/recinto sin reenviar la imagen |
+| [02: PostgreSQL](evidencias/s12/capturas/02_memoria_postgresql.png) | Recuperación del hilo y evidencia visual tras reiniciar el PC, comprobada manualmente por el usuario |
+| [03: audio](evidencias/s12/capturas/03_audio_stt_tts.png) | Modalidad audio, STT, respuesta escrita y reproductor TTS; reproducción comprobada por el usuario |
+| [04: chat de investigación](evidencias/s12/capturas/04_deep_research-chat.png) | Consulta del FIB 2027, recomendaciones, enlaces y no verificado |
+| [04: informe](evidencias/s12/capturas/04_deep_research-informe.png) | Métricas originales: 4 subpreguntas, 4/5 búsquedas, 20 resultados, 7 citas y 6,93 s |
+| [05: Pipeline definitivo](evidencias/s12/capturas/05_pipeline.png) | Ruta con `investigar`; solo `herramientas` y `sintetizar_voz` omitidos; métricas y contadores de la investigación recuperada |
+
+Hilo multimodal original: `s12-314183dd-83a3-4fa5-90d3-3b25bb07e623`. La entrada ficticia contiene Noche Indie en la Marina, 12/06/2026, Marina de Valencia y PED-1001. El segundo turno confirma evento y precio, **no el recinto**: el catálogo no tiene ese campo. El tercero recuerda pedido y recinto desde la imagen.
+
+La captura de audio conserva la frase errónea «actualmente» para conciertos de junio–octubre de 2026, pasados al 05/12/2026. Es evidencia histórica de STT/TTS, no de precisión temporal. Se corrigió después el contexto temporal de S12 y se probaron fechas controladas offline; no se repitió audio real ni se alteró la conversación almacenada. El micrófono no estaba disponible, pero la carga de archivos y la reproducción funcionaron.
+
+Última investigación: `s12-1447790c-239d-4544-a2ff-d831921391b5`, turno 1. Consulta: asistir al FIB de Benicàssim en 2027, transporte público desde Valencia, alojamiento, presupuesto y equipaje/clima.
+
+| Métrica | Valor y procedencia |
+|---|---|
+| Subpreguntas / búsquedas / recuperados / citas | 4 / 4 de 5 / 20 / 7, comprobados en PostgreSQL |
+| Proveedores | Gemini 3, Tavily 4, TTS 0; sin errores |
+| Tiempo de pared original | 6,93 s redondeados en la captura manual 04; **no está en su checkpoint** |
+| Nodos medidos, redondeados | preparar 0,00; chatbot 1,10; planificar 1,18; buscar 1,79; validar 0,00; sintetizar 2,75; consolidar 0,00 s; suma 6,81 s |
+| Búsquedas | Pared 1,79 s; suma individual 4,94 s, no confundida con pared total |
+
+El presupuesto orientativo de **320–500 EUR por persona** es una estimación general, no una cotización verificada de 2027. No se confirman sus precios, disponibilidades específicas ni el tiempo meteorológico futuro. Algunas fuentes son de 2026 o comerciales; `completa` no representa una verificación absoluta.
+
+[demostracion_final_recuperada.json](evidencias/s12/demostracion_final_recuperada.json) y [su informe](evidencias/s12/informe_demostracion_final_recuperada.md) pertenecen exclusivamente a esa última ejecución. Los archivos técnicos originales permanecen: audio sintético/transcripción/respuesta de validaciones anteriores, informe y fuentes de `s12-val-d-173b0684-f062-4d95-9ec4-1ecb83e9c461`, y JSON de validaciones históricas. **No son las métricas de la última demostración.** El [inventario de cierre](evidencias/s12/inventario_cierre.json) detalla procedencia y hashes; `historico/` conserva el Pipeline y diagramas anteriores al cierre. Los dos MP3 originales se decodificaron en el navegador, sin reproducción ni proveedores. `ffmpeg`/`ffprobe` no están disponibles en el entorno de este cierre; Gradio los necesita para convertir determinados formatos de audio no WAV, por lo que su instalación debe comprobarse antes de repetir esas cargas.
+
+La captura 05 muestra la pared total histórica como no disponible en el checkpoint; los 6,93 s están documentados por la captura original 04 y no se introdujeron a mano en la interfaz.
+
+### Pruebas offline reproducibles
+
+Con PostgreSQL local disponible y `.env` configurado:
+
+```bash
+python -m pytest tests --offline -q -ra
+python -m pip check
+git diff --check
+```
+
+`--offline` utiliza dobles Gemini/Tavily/TTS, desactiva telemetría del proceso, bloquea conexiones externas y permite loopback. Incluye pruebas históricas locales y persistencia PostgreSQL en un hilo de prueba nuevo, sin borrar demostraciones. Las tres pruebas de integración remota Langfuse/modelo se omiten explícitamente por la restricción offline. El test PostgreSQL solo se omite si falta su URI.
+
+El [informe de cierre](evidencias/s12/cierre_s12.md) registra conteos, duración, omisiones y auditoría. La única revalidación pendiente es la revisión visual exhaustiva de arrastre, restauración, scroll y legibilidad en ambos temas a 1920×1080 y 1366×768; la validación anterior no la sustituye.
+
+### Trazabilidad de requisitos de S12
+
+| Requisito | Implementación | Evidencia / validación |
+|---|---|---|
+| Texto, imagen y audio | `entrada.py`, `multimodal/` | Capturas 01/03; `test_s12.py` |
+| Extracción sin inventar ausencias | `normalizar_extraccion`, visión Gemini | Captura 01; prueba de campos ausentes |
+| Memoria entre turnos y recuperación | Estado + PostgresSaver, `preparar_recuperacion` | Capturas 01/02; recuperación real y otro proceso |
+| Aislamiento por hilo | Prefijo S12 y configuración por `thread_id` | Prueba offline de hilos distintos; no es autenticación |
+| Herramientas originales | `ToolNode`, `buscar_eventos`, `consultar_pedido` | Captura 01, pruebas de catálogo/pedido |
+| Investigación compuesta | Subgrafo de cuatro nodos | Capturas 04/05 y exportación exacta |
+| Límites y resultados parciales | `Limites`, errores, presupuesto, citas | Pruebas de plan inválido, timeout, ausencia de Tavily y citas no válidas |
+| Fuentes y protección de datos | `privacidad.py`, prompts delimitados | Pruebas de consultas privadas y URLs no recuperadas |
+| Voz condicionada y coherencia | `sintetizar_voz` con `respuesta_texto` | Captura 03; pruebas de TTS, fallo y mismo texto |
+| Precisión temporal | Fecha del servidor + clasificación local de resultados | Regresiones de evento pasado, hoy, próximo y fecha inválida |
+| Instrumentación correcta | Padre derivado, duraciones reales acumuladas | Captura 05 definitiva y exportación; cuatro rutas/checkpoints anteriores |
+| Diagrama fiel | Grafo compilado y geometría compartida SVG/PNG | Comparación de todas las aristas/condiciones y saltos de nodos |
+| UI usable, tema y resize | CSS local, tirador nativo y restauración local | Captura 01, validación anterior de ambas resoluciones/temas; revalidación visual final pendiente |
+| Ejecución local y privacidad | Loopback, sin share, archivos permitidos acotados | Compose, auditoría de Git/secretos y comprobación HTTP |
+
+## Documentación histórica: V1–V4 y S5/S6
 
 ## Objetivo de la actividad
 
@@ -111,40 +294,44 @@ PostgreSQL no sustituye a `orders.json` ni a `events.json`. Solo guarda checkpoi
 │   ├── orders.json
 │   └── policies.md
 ├── diagrams/
+│   ├── s12_graph.mmd
 │   ├── v1_graph.mmd
 │   └── v4_graph.mmd
 ├── evidencias/
-│   ├── v1_diagrama.png
-│   ├── v1_pruebas.png
-│   ├── v2_conversacion.png
-│   ├── v3_memoria.png
-│   ├── v3_postgres_guardar.png
-│   ├── v3_postgres_recuperar.png
-│   ├── v4_conversacion.png
-│   └── v4_diagrama.png
+│   ├── s5/                  # capturas históricas V1–V4
+│   ├── s6/                  # informe y capturas Langfuse/LangSmith
+│   └── s12/                 # capturas, informes, grafo e inventario
+│       ├── capturas/
+│       └── historico/
 ├── graphs/
+│   ├── s12/
 │   ├── v1_simple.py
 │   ├── v2_chatbot.py
 │   ├── v3_memory.py
 │   ├── v3_postgres.py
 │   └── v4_tools.py
+├── multimodal/
+├── observability/
 ├── tests/
-│   └── test_v1_simple.py
 ├── tools/
+│   ├── busqueda_web.py
 │   ├── events_tool.py
 │   └── orders_tool.py
+├── ui/
 ├── .env.example
 ├── .gitignore
+├── docker-compose.yml
 ├── requirements.txt
 └── README.md
 ```
 
 - `data/`: catálogo, pedidos y políticas ficticias. No los genera el código.
-- `diagrams/`: diagramas Mermaid de V1 y V4.
-- `evidencias/`: capturas de las pruebas y el informe `langfuseysmith_ENTREGABLE.pdf`.
-- `graphs/`: una versión por archivo. No hay un grafo que las combine.
-- `tests/`: cuatro pruebas de unittest para las intenciones de V1. No hay pruebas automáticas de V2, V3 ni V4.
-- `tools/`: `buscar_eventos` y `consultar_pedido`. No incluye la reserva de entradas.
+- `diagrams/`: diagramas Mermaid de V1, V4 y S12.
+- `evidencias/s5/`: capturas históricas de V1–V4; `evidencias/s6/`: informe y capturas de observabilidad; `evidencias/s12/`: evidencias y cierre de S12.
+- `graphs/`: grafos históricos y grafo independiente de S12.
+- `multimodal/`, `ui/` y `observability/`: adaptadores multimodales, interfaz y observabilidad histórica.
+- `tests/`: pruebas históricas y regresiones de S12.
+- `tools/`: herramientas de eventos, pedidos y búsqueda web. No incluye la reserva de entradas.
 - `.env`: configuración local. No debe publicarse. No está en el ejemplo de arriba porque `.gitignore` lo excluye.
 
 ## Requisitos previos
@@ -273,7 +460,7 @@ Cada una de las 10 consultas usa un `session_id` propio (`s6-traza-01` a `s6-tra
 
 La pregunta enviada al modelo puede incluir un correo ficticio de `data/orders.json`, porque `consultar_pedido` lo exige. No se usa como `user_id`. La salida local lo oculta. La traza remota recibe la pregunta original.
 
-Este comando no lee tokens, costes ni duraciones. Esos datos solo aparecen en Langfuse si el proveedor los envía. La captura de la interfaz está en `evidencias/s6_langfuse_traza.png`.
+Este comando no lee tokens, costes ni duraciones. Esos datos solo aparecen en Langfuse si el proveedor los envía. La captura de la interfaz está en `evidencias/s6/s6_langfuse_traza.png`.
 
 El comando anterior ya no construye el prompt de sistema en local. Descarga `eventhub-sistema` con la etiqueta `production`, sustituye `marca` y `tono`, y enlaza esa versión en la traza. Si el prompt no está publicado, termina sin llamar al modelo.
 
@@ -377,11 +564,11 @@ Lo comprobado en esta práctica se separa de lo que dice la documentación y de 
 
 Capturas ya hechas, con la sesión en la región EU:
 
-- `evidencias/s6_dataset_langsmith_evaluacion_v1.png`: experimento `eventhub-v1`, 12/12, herramientas 1.00 y juez 0.58.
-- `evidencias/s6_dataset_langsmith_evaluacion_v2.png`: experimento `eventhub-v2`, 12/12, herramientas 1.00 y juez 0.67.
-- `evidencias/s6_comparativa_langfuse_langsmith.png`: tabla de este README. No hay una vista única en ninguna de las dos plataformas que junte las cuatro columnas.
-- `evidencias/s6_dataset_langsmith_12.png`: dataset `eventhub-12`, pestaña Examples, 12 ejemplos, con inputs, reference outputs y categoría.
-- `evidencias/s6_langsmith_traza.png`: traza `01a1eacf-46e5-75de-b6df-3d10694fa6f0`, con `chatbot`, `enrutar_despues_del_chatbot`, `herramientas`, `ChatOpenAI` y `buscar_eventos`.
+- `evidencias/s6/s6_dataset_langsmith_evaluacion_v1.png`: experimento `eventhub-v1`, 12/12, herramientas 1.00 y juez 0.58.
+- `evidencias/s6/s6_dataset_langsmith_evaluacion_v2.png`: experimento `eventhub-v2`, 12/12, herramientas 1.00 y juez 0.67.
+- `evidencias/s6/s6_comparativa_langfuse_langsmith.png`: tabla de este README. No hay una vista única en ninguna de las dos plataformas que junte las cuatro columnas.
+- `evidencias/s6/s6_dataset_langsmith_12.png`: dataset `eventhub-12`, pestaña Examples, 12 ejemplos, con inputs, reference outputs y categoría.
+- `evidencias/s6/s6_langsmith_traza.png`: traza `01a1eacf-46e5-75de-b6df-3d10694fa6f0`, con `chatbot`, `enrutar_despues_del_chatbot`, `herramientas`, `ChatOpenAI` y `buscar_eventos`.
 
 ### V3 con PostgreSQL
 
@@ -466,7 +653,7 @@ Los diagramas Mermaid están en `diagrams/`:
 
 No hay diagrama de V2 ni de V3 porque su grafo es solo `START` → `chatbot` → `END`.
 
-El informe escrito de Langfuse y LangSmith es `evidencias/langfuseysmith_ENTREGABLE.pdf`. Las capturas de esa parte también están en `evidencias/` (`s6_langfuse_*.png`, `s6_dataset_*.png`, `s6_langsmith_traza.png` y `s6_comparativa_langfuse_langsmith.png`). El resto de capturas de la rama son:
+El informe escrito de Langfuse y LangSmith es `evidencias/s6/langfuseysmith_ENTREGABLE.pdf`. Las capturas de esa parte están en `evidencias/s6/` (`s6_langfuse_*.png`, `s6_dataset_*.png`, `s6_langsmith_traza.png` y `s6_comparativa_langfuse_langsmith.png`). Las capturas históricas de V1–V4 están en `evidencias/s5/`:
 
 - `v1_diagrama.png` y `v1_pruebas.png`
 - `v2_conversacion.png`
@@ -485,7 +672,7 @@ Para ver un `.mmd`, usa la vista previa de Mermaid en VS Code o pega el contenid
 - `buscar_eventos` no filtra por mes ni por identificador. Devuelve el `id` y el mes lo deduce el modelo a partir de las fechas.
 - `consultar_pedido` no devuelve el correo registrado y no muestra el pedido si el email no coincide.
 - El identificador de modelo no se sustituye si la API lo rechaza.
-- No hay interfaz web, API REST, autenticación ni despliegue.
+- V1–V4 no tienen interfaz web. S12 sí tiene Gradio; no hay API REST de negocio, autenticación ni despliegue público.
 
 ## Solución de problemas
 
@@ -519,7 +706,6 @@ No están implementadas. Serían extensiones posibles:
 
 - Añadir pruebas automáticas de V2, V3 y V4 que no dependan de una llamada real a la API.
 - Exponer el grafo como API REST.
-- Añadir una interfaz web.
 - Consultar pedidos y eventos en una base de datos de negocio, distinta del checkpointer.
 - Añadir autenticación.
 - Incorporar nuevas herramientas, por ejemplo la reserva de entradas que existe en el proyecto LangChain anterior y aquí no se usa.

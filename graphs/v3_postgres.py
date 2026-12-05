@@ -20,7 +20,7 @@ from graphs.v2_chatbot import (
     ENV_VISIBLE,
     ErrorConfiguracion,
     RUTA_POLITICAS,
-    cargar_entorno,
+    cargar_entorno_historico,
     construir_prompt_sistema,
     crear_modelo,
     crear_nodo_chatbot,
@@ -51,7 +51,7 @@ def instrucciones() -> None:
 
 def leer_postgres_uri() -> str:
     """Lee POSTGRES_URI sin imprimirla."""
-    cargar_entorno()
+    cargar_entorno_historico()
     uri = os.getenv("POSTGRES_URI", "").strip()
     if not uri:
         raise ErrorConfiguracion(

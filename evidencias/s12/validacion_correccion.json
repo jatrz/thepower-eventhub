@@ -1,0 +1,342 @@
+{
+  "nota": "Corrección posterior al error thought_signature. Los estados salen de PostgreSQL, sin nuevas llamadas.",
+  "configuracion": "S12 lee .env. .env2 solo completa variables históricas ausentes y no se copia.",
+  "hilos": {
+    "A_eventos": "s12-val-a-eventos-faa10241-0495-4d28-a6a3-1647f7cdb722",
+    "A_pedido": "s12-val-a-pedido-b71009ae-cbe4-4fed-80e6-953c5bac3b8d",
+    "B": "s12-val-b-f95ac4fb-de16-4d0a-b2bc-4fc58a8412de",
+    "C": "s12-val-c-2c662f3b-428d-4907-bd1e-f978fa6acd5e"
+  },
+  "A_eventos": {
+    "turno": 1,
+    "modalidad": "texto",
+    "entrada_es_audio": false,
+    "transcripcion": null,
+    "respuesta": "Estos son los conciertos disponibles en Valencia:\n\n*   **Noche Indie en la Marina**: 12 de junio de 2026, 28 EUR.\n*   **Valencia Jazz al Atardecer**: 3 de julio de 2026, 35 EUR.\n*   **Electro Beach Festival**: 15 de agosto de 2026, 55 EUR.\n*   **Clásicos en el Palau**: 20 de septiembre de 2026, 42 EUR.\n*   **Rock en la Ribera**: 4 de octubre de 2026, 22 EUR.",
+    "errores": [],
+    "herramientas": [
+      "buscar_eventos"
+    ],
+    "evidencia_turno": null,
+    "evidencia_visual": [],
+    "audio_bytes": null,
+    "audio_ruta_relativa": null,
+    "llamadas": {
+      "gemini": 2,
+      "tavily": 0,
+      "tts": 0
+    },
+    "duraciones": {
+      "preparar_entrada": 0.00014647600073658396,
+      "chatbot": 1.4099426829998265,
+      "herramientas": 0.017113394000261906,
+      "consolidar": 3.245299922127742e-05
+    },
+    "duracion_total_s": null,
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "herramientas",
+      "chatbot",
+      "consolidar"
+    ],
+    "nodos": [
+      {
+        "nombre": "preparar_entrada",
+        "orden": 1,
+        "duracion_s": 0.00014647600073658396
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 2,
+        "duracion_s": 1.2894521210000676
+      },
+      {
+        "nombre": "herramientas",
+        "orden": 3,
+        "duracion_s": 0.017113394000261906
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 4,
+        "duracion_s": 1.4099426829998265
+      },
+      {
+        "nombre": "consolidar",
+        "orden": 5,
+        "duracion_s": 3.245299922127742e-05
+      }
+    ],
+    "subpreguntas": [],
+    "investigacion_estado": "no_ejecutada"
+  },
+  "A_pedido": {
+    "turno": 1,
+    "modalidad": "texto",
+    "entrada_es_audio": false,
+    "transcripcion": null,
+    "respuesta": "confirmado",
+    "errores": [],
+    "herramientas": [
+      "consultar_pedido"
+    ],
+    "evidencia_turno": null,
+    "evidencia_visual": [],
+    "audio_bytes": null,
+    "audio_ruta_relativa": null,
+    "llamadas": {
+      "gemini": 2,
+      "tavily": 0,
+      "tts": 0
+    },
+    "duraciones": {
+      "preparar_entrada": 0.00011847399946418591,
+      "chatbot": 1.103295740998874,
+      "herramientas": 0.019027837999601616,
+      "consolidar": 3.777900019485969e-05
+    },
+    "duracion_total_s": null,
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "herramientas",
+      "chatbot",
+      "consolidar"
+    ],
+    "nodos": [
+      {
+        "nombre": "preparar_entrada",
+        "orden": 1,
+        "duracion_s": 0.00011847399946418591
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 2,
+        "duracion_s": 1.2551756350003416
+      },
+      {
+        "nombre": "herramientas",
+        "orden": 3,
+        "duracion_s": 0.019027837999601616
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 4,
+        "duracion_s": 1.103295740998874
+      },
+      {
+        "nombre": "consolidar",
+        "orden": 5,
+        "duracion_s": 3.777900019485969e-05
+      }
+    ],
+    "subpreguntas": [],
+    "investigacion_estado": "no_ejecutada"
+  },
+  "B": {
+    "turno": 3,
+    "modalidad": "texto",
+    "entrada_es_audio": false,
+    "transcripcion": null,
+    "respuesta": "El número de pedido que aparecía en la imagen es PED-1001.",
+    "errores": [],
+    "herramientas": [],
+    "evidencia_turno": null,
+    "evidencia_visual": [
+      {
+        "turno": 1,
+        "evento": "Noche Indie en la Marina",
+        "fecha": "12 de junio de 2026",
+        "recinto": "Marina de Valencia",
+        "numero_pedido": "PED-1001",
+        "otros": [
+          {
+            "campo": "Titulo",
+            "valor": "ENTRADA FICTICIA DE DEMOSTRACION"
+          },
+          {
+            "campo": "Nota",
+            "valor": "No es una entrada real ni un documento oficial."
+          },
+          {
+            "campo": "Ciudad visible",
+            "valor": "Valencia"
+          }
+        ],
+        "ausentes": [],
+        "verificado_por_herramienta": false
+      }
+    ],
+    "audio_bytes": null,
+    "audio_ruta_relativa": null,
+    "llamadas": {
+      "gemini": 1,
+      "tavily": 0,
+      "tts": 0
+    },
+    "duraciones": {
+      "preparar_entrada": 0.0001390350007568486,
+      "chatbot": 1.0085779889996047,
+      "consolidar": 2.6499999876250513e-05
+    },
+    "duracion_total_s": null,
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "consolidar"
+    ],
+    "nodos": [
+      {
+        "nombre": "preparar_entrada",
+        "orden": 1,
+        "duracion_s": 0.0001390350007568486
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 2,
+        "duracion_s": 1.0085779889996047
+      },
+      {
+        "nombre": "consolidar",
+        "orden": 3,
+        "duracion_s": 2.6499999876250513e-05
+      }
+    ],
+    "subpreguntas": [],
+    "investigacion_estado": "no_ejecutada"
+  },
+  "C": {
+    "turno": 1,
+    "modalidad": "audio",
+    "entrada_es_audio": true,
+    "transcripcion": "Quiero saber qué conciertos hay en Valencia.",
+    "respuesta": "Estos son los conciertos disponibles en Valencia:\n\n*   **Noche Indie en la Marina**: 12 de junio de 2026, 28 €.\n*   **Valencia Jazz al Atardecer**: 3 de julio de 2026, 35 €.\n*   **Electro Beach Festival**: 15 de agosto de 2026, 55 €.\n*   **Clásicos en el Palau**: 20 de septiembre de 2026, 42 €.\n*   **Rock en la Ribera**: 4 de octubre de 2026, 22 €.",
+    "errores": [],
+    "herramientas": [
+      "buscar_eventos"
+    ],
+    "evidencia_turno": null,
+    "evidencia_visual": [],
+    "audio_bytes": 369408,
+    "audio_ruta_relativa": "var/s12-audio/s12-val-c-2c662f3b-428d-4907-bd1e-f978fa6acd5e/turno-1.mp3",
+    "llamadas": {
+      "gemini": 3,
+      "tavily": 0,
+      "tts": 1
+    },
+    "duraciones": {
+      "preparar_entrada": 1.3650898939995386,
+      "chatbot": 1.2139756489996216,
+      "herramientas": 0.013460144999044132,
+      "consolidar": 2.6525000066612847e-05,
+      "sintetizar_voz": 4.77766102699934
+    },
+    "duracion_total_s": null,
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "herramientas",
+      "chatbot",
+      "consolidar",
+      "sintetizar_voz"
+    ],
+    "nodos": [
+      {
+        "nombre": "preparar_entrada",
+        "orden": 1,
+        "duracion_s": 1.3650898939995386
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 2,
+        "duracion_s": 0.8159624710006028
+      },
+      {
+        "nombre": "herramientas",
+        "orden": 3,
+        "duracion_s": 0.013460144999044132
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 4,
+        "duracion_s": 1.2139756489996216
+      },
+      {
+        "nombre": "consolidar",
+        "orden": 5,
+        "duracion_s": 2.6525000066612847e-05
+      },
+      {
+        "nombre": "sintetizar_voz",
+        "orden": 6,
+        "duracion_s": 4.77766102699934
+      }
+    ],
+    "subpreguntas": [],
+    "investigacion_estado": "no_ejecutada",
+    "audio_respuesta_bytes": 369408
+  },
+  "recuperacion": {
+    "codigo": 0,
+    "stdout": "{\"turno\": 3, \"evento_recordado\": [\"Noche Indie en la Marina\"], \"pedido_recordado\": [\"PED-1001\"], \"tiene_respuesta\": true}\n",
+    "stderr": ""
+  },
+  "B_turnos": [
+    {
+      "turno": 1,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "consolidar"
+      ],
+      "herramientas": [],
+      "errores": [],
+      "llamadas": {
+        "gemini": 2,
+        "tavily": 0,
+        "tts": 0
+      },
+      "evidencia_turno": "presente",
+      "respuesta": "Evento Noche Indie en la Marina, fecha 12 de junio de 2026, recinto Marina de Valencia, pedido PED-1001. Marcado como entrada ficticia."
+    },
+    {
+      "turno": 2,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "herramientas",
+        "chatbot",
+        "consolidar"
+      ],
+      "herramientas": [
+        "buscar_eventos"
+      ],
+      "errores": [],
+      "llamadas": {
+        "gemini": 2,
+        "tavily": 0,
+        "tts": 0
+      },
+      "evidencia_turno": null,
+      "respuesta": "Sí, el evento Noche Indie en la Marina aparece en el catálogo de Valencia para el 12 de junio de 2026."
+    },
+    {
+      "turno": 3,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "consolidar"
+      ],
+      "herramientas": [],
+      "errores": [],
+      "llamadas": {
+        "gemini": 1,
+        "tavily": 0,
+        "tts": 0
+      },
+      "evidencia_turno": null,
+      "respuesta": "El número de pedido que aparecía en la imagen es PED-1001."
+    }
+  ],
+  "nota_tiempos": "duracion_total_s de la corrección no quedó en el checkpoint porque se calcula fuera del grafo. Las duraciones por nodo sí están en el estado final de cada hilo."
+}

@@ -1,0 +1,629 @@
+{
+  "A": {
+    "eventos": {
+      "thread_id": "s12-val-a-f4483a9b-916a-4090-a97b-8a0345125399",
+      "turno": 1,
+      "modalidad": "texto",
+      "entrada_es_audio": false,
+      "transcripcion": null,
+      "respuesta": "No se ha podido generar una respuesta. chatbot:ErrorModelo",
+      "herramientas": [
+        "buscar_eventos"
+      ],
+      "subpreguntas": [],
+      "fuentes_utilizadas": [],
+      "fuentes_recuperadas": [],
+      "detalle_busquedas": [],
+      "investigacion_estado": "no_ejecutada",
+      "investigacion_parcial": false,
+      "informe": "",
+      "no_verificado": [],
+      "evidencia_turno": null,
+      "evidencia_visual": [],
+      "audio_salida": {
+        "bytes": null,
+        "existe": false
+      },
+      "errores": [
+        "chatbot:ErrorModelo"
+      ],
+      "llamadas": {
+        "gemini": 2,
+        "tavily": 0,
+        "tts": 0
+      },
+      "duraciones": {
+        "preparar_entrada": 4.66860001324676e-05,
+        "chatbot": 0.26959994200115034,
+        "herramientas": 0.00822558399886475,
+        "consolidar": 0.00016505900021002162
+      },
+      "duracion_total_s": 1.26984534300027,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "herramientas",
+        "chatbot",
+        "consolidar"
+      ],
+      "nodos_omitidos": [
+        "investigar",
+        "sintetizar_voz",
+        "planificar",
+        "buscar_web",
+        "validar_resultados",
+        "sintetizar"
+      ]
+    },
+    "pedido": {
+      "thread_id": "s12-val-a2-31dc6cc8-f441-48e3-ad7c-e1ac1acdd704",
+      "turno": 1,
+      "modalidad": "texto",
+      "entrada_es_audio": false,
+      "transcripcion": null,
+      "respuesta": "No se ha podido generar una respuesta. chatbot:ErrorModelo",
+      "herramientas": [
+        "consultar_pedido"
+      ],
+      "subpreguntas": [],
+      "fuentes_utilizadas": [],
+      "fuentes_recuperadas": [],
+      "detalle_busquedas": [],
+      "investigacion_estado": "no_ejecutada",
+      "investigacion_parcial": false,
+      "informe": "",
+      "no_verificado": [],
+      "evidencia_turno": null,
+      "evidencia_visual": [],
+      "audio_salida": {
+        "bytes": null,
+        "existe": false
+      },
+      "errores": [
+        "chatbot:ErrorModelo"
+      ],
+      "llamadas": {
+        "gemini": 2,
+        "tavily": 0,
+        "tts": 0
+      },
+      "duraciones": {
+        "preparar_entrada": 4.9014999603969045e-05,
+        "chatbot": 0.21605556199938292,
+        "herramientas": 0.007421043001158978,
+        "consolidar": 0.00012499500007834285
+      },
+      "duracion_total_s": 1.8788685649997205,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "herramientas",
+        "chatbot",
+        "consolidar"
+      ],
+      "nodos_omitidos": [
+        "investigar",
+        "sintetizar_voz",
+        "planificar",
+        "buscar_web",
+        "validar_resultados",
+        "sintetizar"
+      ]
+    }
+  },
+  "B": {
+    "turno1": {
+      "thread_id": "s12-val-b-806665a0-7100-4e7a-8b2e-276bf04a4f11",
+      "turno": 1,
+      "modalidad": "imagen_texto",
+      "entrada_es_audio": false,
+      "transcripcion": null,
+      "respuesta": "Los datos visibles en la entrada son:\n\n*   **Evento:** Noche Indie en la Marina\n*   **Fecha:** 12 de junio de 2026\n*   **Recinto:** Marina de Valencia\n*   **Número de pedido:** PED-1001\n*   **Ciudad:** Valencia\n*   **Nota:** Entrada ficticia de demostración (no es un documento oficial).",
+      "herramientas": [],
+      "subpreguntas": [],
+      "fuentes_utilizadas": [],
+      "fuentes_recuperadas": [],
+      "detalle_busquedas": [],
+      "investigacion_estado": "no_ejecutada",
+      "investigacion_parcial": false,
+      "informe": "",
+      "no_verificado": [],
+      "evidencia_turno": {
+        "turno": 1,
+        "evento": "Noche Indie en la Marina",
+        "fecha": "12 de junio de 2026",
+        "recinto": "Marina de Valencia",
+        "numero_pedido": "PED-1001",
+        "otros": [
+          {
+            "campo": "Titulo",
+            "valor": "ENTRADA FICTICIA DE DEMOSTRACION"
+          },
+          {
+            "campo": "Nota",
+            "valor": "No es una entrada real ni un documento oficial."
+          },
+          {
+            "campo": "Ciudad visible",
+            "valor": "Valencia"
+          }
+        ],
+        "ausentes": [],
+        "verificado_por_herramienta": false
+      },
+      "evidencia_visual": [
+        {
+          "turno": 1,
+          "evento": "Noche Indie en la Marina",
+          "fecha": "12 de junio de 2026",
+          "recinto": "Marina de Valencia",
+          "numero_pedido": "PED-1001",
+          "otros": [
+            {
+              "campo": "Titulo",
+              "valor": "ENTRADA FICTICIA DE DEMOSTRACION"
+            },
+            {
+              "campo": "Nota",
+              "valor": "No es una entrada real ni un documento oficial."
+            },
+            {
+              "campo": "Ciudad visible",
+              "valor": "Valencia"
+            }
+          ],
+          "ausentes": [],
+          "verificado_por_herramienta": false
+        }
+      ],
+      "audio_salida": {
+        "bytes": null,
+        "existe": false
+      },
+      "errores": [],
+      "llamadas": {
+        "gemini": 2,
+        "tavily": 0,
+        "tts": 0
+      },
+      "duraciones": {
+        "preparar_entrada": 2.313045224000234,
+        "chatbot": 1.0090865479996864,
+        "consolidar": 1.2709999282378703e-05
+      },
+      "duracion_total_s": 3.3390739260012197,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "consolidar"
+      ],
+      "nodos_omitidos": [
+        "herramientas",
+        "investigar",
+        "sintetizar_voz",
+        "planificar",
+        "buscar_web",
+        "validar_resultados",
+        "sintetizar"
+      ]
+    },
+    "turno2": {
+      "thread_id": "s12-val-b-806665a0-7100-4e7a-8b2e-276bf04a4f11",
+      "turno": 2,
+      "modalidad": "texto",
+      "entrada_es_audio": false,
+      "transcripcion": null,
+      "respuesta": "Los datos visibles en la entrada son:\n\n*   **Evento:** Noche Indie en la Marina\n*   **Fecha:** 12 de junio de 2026\n*   **Recinto:** Marina de Valencia\n*   **Número de pedido:** PED-1001\n*   **Ciudad:** Valencia\n*   **Nota:** Entrada ficticia de demostración (no es un documento oficial).",
+      "herramientas": [
+        "buscar_eventos"
+      ],
+      "subpreguntas": [],
+      "fuentes_utilizadas": [],
+      "fuentes_recuperadas": [],
+      "detalle_busquedas": [],
+      "investigacion_estado": "no_ejecutada",
+      "investigacion_parcial": false,
+      "informe": "",
+      "no_verificado": [],
+      "evidencia_turno": null,
+      "evidencia_visual": [
+        {
+          "turno": 1,
+          "evento": "Noche Indie en la Marina",
+          "fecha": "12 de junio de 2026",
+          "recinto": "Marina de Valencia",
+          "numero_pedido": "PED-1001",
+          "otros": [
+            {
+              "campo": "Titulo",
+              "valor": "ENTRADA FICTICIA DE DEMOSTRACION"
+            },
+            {
+              "campo": "Nota",
+              "valor": "No es una entrada real ni un documento oficial."
+            },
+            {
+              "campo": "Ciudad visible",
+              "valor": "Valencia"
+            }
+          ],
+          "ausentes": [],
+          "verificado_por_herramienta": false
+        }
+      ],
+      "audio_salida": {
+        "bytes": null,
+        "existe": false
+      },
+      "errores": [
+        "chatbot:ErrorModelo"
+      ],
+      "llamadas": {
+        "gemini": 2,
+        "tavily": 0,
+        "tts": 0
+      },
+      "duraciones": {
+        "preparar_entrada": 6.278900036704727e-05,
+        "chatbot": 0.29368392799915455,
+        "herramientas": 0.011150715999974636,
+        "consolidar": 0.00011395799992897082
+      },
+      "duracion_total_s": 1.1289422169993486,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "herramientas",
+        "chatbot",
+        "consolidar"
+      ],
+      "nodos_omitidos": [
+        "investigar",
+        "sintetizar_voz",
+        "planificar",
+        "buscar_web",
+        "validar_resultados",
+        "sintetizar"
+      ]
+    },
+    "turno3": {
+      "thread_id": "s12-val-b-806665a0-7100-4e7a-8b2e-276bf04a4f11",
+      "turno": 3,
+      "modalidad": "texto",
+      "entrada_es_audio": false,
+      "transcripcion": null,
+      "respuesta": "El recinto que aparecía escrito en la imagen es la Marina de Valencia.",
+      "herramientas": [],
+      "subpreguntas": [],
+      "fuentes_utilizadas": [],
+      "fuentes_recuperadas": [],
+      "detalle_busquedas": [],
+      "investigacion_estado": "no_ejecutada",
+      "investigacion_parcial": false,
+      "informe": "",
+      "no_verificado": [],
+      "evidencia_turno": null,
+      "evidencia_visual": [
+        {
+          "turno": 1,
+          "evento": "Noche Indie en la Marina",
+          "fecha": "12 de junio de 2026",
+          "recinto": "Marina de Valencia",
+          "numero_pedido": "PED-1001",
+          "otros": [
+            {
+              "campo": "Titulo",
+              "valor": "ENTRADA FICTICIA DE DEMOSTRACION"
+            },
+            {
+              "campo": "Nota",
+              "valor": "No es una entrada real ni un documento oficial."
+            },
+            {
+              "campo": "Ciudad visible",
+              "valor": "Valencia"
+            }
+          ],
+          "ausentes": [],
+          "verificado_por_herramienta": false
+        }
+      ],
+      "audio_salida": {
+        "bytes": null,
+        "existe": false
+      },
+      "errores": [],
+      "llamadas": {
+        "gemini": 1,
+        "tavily": 0,
+        "tts": 0
+      },
+      "duraciones": {
+        "preparar_entrada": 0.00014505400031339377,
+        "chatbot": 1.8205974289994629,
+        "consolidar": 1.479499951528851e-05
+      },
+      "duracion_total_s": 1.8417179150001175,
+      "ruta": [
+        "preparar_entrada",
+        "chatbot",
+        "consolidar"
+      ],
+      "nodos_omitidos": [
+        "herramientas",
+        "investigar",
+        "sintetizar_voz",
+        "planificar",
+        "buscar_web",
+        "validar_resultados",
+        "sintetizar"
+      ]
+    },
+    "thread_id": "s12-val-b-806665a0-7100-4e7a-8b2e-276bf04a4f11"
+  },
+  "C": {
+    "thread_id": "s12-val-c-81041f28-de11-46bf-8003-b34047689148",
+    "turno": 1,
+    "modalidad": "audio",
+    "entrada_es_audio": true,
+    "transcripcion": "Quiero saber qué conciertos hay en Valencia.",
+    "respuesta": "No se ha podido generar una respuesta. chatbot:ErrorModelo",
+    "herramientas": [
+      "buscar_eventos"
+    ],
+    "subpreguntas": [],
+    "fuentes_utilizadas": [],
+    "fuentes_recuperadas": [],
+    "detalle_busquedas": [],
+    "investigacion_estado": "no_ejecutada",
+    "investigacion_parcial": false,
+    "informe": "",
+    "no_verificado": [],
+    "evidencia_turno": null,
+    "evidencia_visual": [],
+    "audio_salida": {
+      "bytes": 33024,
+      "existe": true
+    },
+    "errores": [
+      "chatbot:ErrorModelo"
+    ],
+    "llamadas": {
+      "gemini": 3,
+      "tavily": 0,
+      "tts": 1
+    },
+    "duraciones": {
+      "preparar_entrada": 1.4147609319988987,
+      "chatbot": 0.2818179890000465,
+      "herramientas": 0.01097290600046108,
+      "consolidar": 0.00019754200002353173,
+      "sintetizar_voz": 0.9401652130000002
+    },
+    "duracion_total_s": 3.4283251670003665,
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "herramientas",
+      "chatbot",
+      "consolidar",
+      "sintetizar_voz"
+    ],
+    "nodos_omitidos": [
+      "investigar",
+      "planificar",
+      "buscar_web",
+      "validar_resultados",
+      "sintetizar"
+    ]
+  },
+  "D": {
+    "thread_id": "s12-val-d-173b0684-f062-4d95-9ec4-1ecb83e9c461",
+    "turno": 1,
+    "modalidad": "texto",
+    "entrada_es_audio": false,
+    "transcripcion": null,
+    "respuesta": "Para desplazarse de Valencia al Festival Internacional de Benicàssim (FIB), las opciones principales incluyen el tren regional de Renfe, que conecta Valencia con la estación de Benicàssim en aproximadamente 1 hora y 30 minutos, o servicios de autobús lanzadera organizados por el festival. Respecto al alojamiento, se recomienda reservar con antelación, optando por zonas de acampada (a menudo la opción más económica), apartamentos turísticos para mayor comodidad o hoteles en la zona. En cuanto a la preparación, el clima en julio es caluroso, con temperaturas nocturnas que rara vez bajan de los 19°C y diurnas que pueden alcanzar los 30°C. Se sugiere llevar ropa transpirable (algodón o lino), protección solar, sombrero, gafas de sol, calzado cómodo y una mochila pequeña. Aunque el festival se caracteriza por un clima seco, es recomendable llevar una chaqueta ligera o chubasquero por precaución ante cambios meteorológicos.\nFuentes utilizadas:\n- [FIB Benicassim 2026: UK Festival-Goers Complete Guide](https://pixidia.com/en/fib-benicassim-2026-festival-guide)\n- [Festival Internacional de Benicàssim (FIB) 2026 - Euro Travelo](https://eurotravelo.com/es/explora/festival-internacional-de-benicassim-fib)\n- [FIB Benicàssim 2026 — guide for Valencia visitors](https://www.valencia-trip.com/guides/fib-benicassim)\n- [Festival Internacional de Benicassim – Planning Guide](https://festivalabroad.com/festivals/festival-internacional-de-benicassim/planning)\n- [Trenes VALENCIA a BENICASSIM desde 5€ con Renfe - Omio](https://www.omio.es/trenes/valencia/benicasim)\n- [Festival Benicàssim 2026: dónde se celebra y cómo llegar | Trainline](https://www.thetrainline.com/es/via/europa/espana/festival-benicassim-como-llegar)\n- [Cuánto cuesta realmente ir a un festival: entradas, viajes y extras | AvaFin España](https://www.avafin.es/blog/cuanto-cuesta-ir-a-un-festival)\n- [El recinto de festivales de Benicàssim incorporará este 2026 una importante novedad para combatir el calor](https://www.elperiodic.com/benicassim/recinto-festivales-benicassim-incorporara-este-2026-importante-novedad-para-combatir-calor_1069075)\n- [https://www.camaloon.es/blog/la-lista-definitiva-cosas-que-llevar-a-un-festival](https://www.camaloon.es/blog/la-lista-definitiva-cosas-que-llevar-a-un-festival)\n- [Crea el outfit para festivales perfecto. – Capriche](https://capriche.es/blogs/vestidos/outfit-para-festivales)\nNo verificado:\n- Precios exactos de los billetes de tren o autobús para la edición actual, ya que varían según la antelación y la temporada.\n- Disponibilidad específica de plazas en hoteles o apartamentos para las fechas del festival.\n- Previsión meteorológica exacta para los días del evento.",
+    "herramientas": [],
+    "subpreguntas": [
+      "¿Cuáles son las opciones de transporte para viajar de Valencia al Festival Internacional de Benicàssim?",
+      "¿Qué alternativas de alojamiento existen en las proximidades del recinto del festival?",
+      "¿Cuáles son las condiciones meteorológicas habituales en Benicàssim durante la celebración del festival?",
+      "¿Qué artículos se recomienda llevar al festival considerando el clima y la estancia?"
+    ],
+    "fuentes_utilizadas": [
+      {
+        "titulo": "FIB Benicassim 2026: UK Festival-Goers Complete Guide",
+        "url": "https://pixidia.com/en/fib-benicassim-2026-festival-guide"
+      },
+      {
+        "titulo": "Festival Internacional de Benicàssim (FIB) 2026 - Euro Travelo",
+        "url": "https://eurotravelo.com/es/explora/festival-internacional-de-benicassim-fib"
+      },
+      {
+        "titulo": "FIB Benicàssim 2026 — guide for Valencia visitors",
+        "url": "https://www.valencia-trip.com/guides/fib-benicassim"
+      },
+      {
+        "titulo": "Festival Internacional de Benicassim – Planning Guide",
+        "url": "https://festivalabroad.com/festivals/festival-internacional-de-benicassim/planning"
+      },
+      {
+        "titulo": "Trenes VALENCIA a BENICASSIM desde 5€ con Renfe - Omio",
+        "url": "https://www.omio.es/trenes/valencia/benicasim"
+      },
+      {
+        "titulo": "Festival Benicàssim 2026: dónde se celebra y cómo llegar | Trainline",
+        "url": "https://www.thetrainline.com/es/via/europa/espana/festival-benicassim-como-llegar"
+      },
+      {
+        "titulo": "Cuánto cuesta realmente ir a un festival: entradas, viajes y extras | AvaFin España",
+        "url": "https://www.avafin.es/blog/cuanto-cuesta-ir-a-un-festival"
+      },
+      {
+        "titulo": "El recinto de festivales de Benicàssim incorporará este 2026 una importante novedad para combatir el calor",
+        "url": "https://www.elperiodic.com/benicassim/recinto-festivales-benicassim-incorporara-este-2026-importante-novedad-para-combatir-calor_1069075"
+      },
+      {
+        "titulo": "https://www.camaloon.es/blog/la-lista-definitiva-cosas-que-llevar-a-un-festival",
+        "url": "https://www.camaloon.es/blog/la-lista-definitiva-cosas-que-llevar-a-un-festival"
+      },
+      {
+        "titulo": "Crea el outfit para festivales perfecto. – Capriche",
+        "url": "https://capriche.es/blogs/vestidos/outfit-para-festivales"
+      }
+    ],
+    "fuentes_recuperadas": [
+      {
+        "titulo": "FIB Benicassim 2026: UK Festival-Goers Complete Guide",
+        "url": "https://pixidia.com/en/fib-benicassim-2026-festival-guide"
+      },
+      {
+        "titulo": "El viento provoca daños durante el montaje del SanSan Festival en un domingo complicado en Benicàssim",
+        "url": "https://www.elperiodicomediterraneo.com/comarcas/2026/03/29/viento-provoca-danos-durante-montaje-128554502.html"
+      },
+      {
+        "titulo": "Inforatge - Benicàssim",
+        "url": "https://inforatge.com/meteo-benicassim"
+      },
+      {
+        "titulo": "Cancelado el arranque del SanSan Festival en Benicàssim por el fuerte viento: ¿qué pasa con las entradas?",
+        "url": "https://www.esdiario.com/comunidad-valenciana/castellon/260402/184115/cancelado-arranque-sansan-festival-benicassim-fuerte-viento-pasa-entradas.html"
+      },
+      {
+        "titulo": "El recinto de festivales de Benicàssim incorporará este 2026 una importante novedad para combatir el calor",
+        "url": "https://www.elperiodic.com/benicassim/recinto-festivales-benicassim-incorporara-este-2026-importante-novedad-para-combatir-calor_1069075"
+      },
+      {
+        "titulo": "Turismo de festivales - Viajando con El Último Bus",
+        "url": "https://www.viajandoconelultimobus.com/turismo-de-festivales-una-forma-de-viajar-muy-de-moda"
+      },
+      {
+        "titulo": "Consejos para disfrutar de festivales de música con ibis",
+        "url": "https://ibis.accor.com/es/ibis-magazine/comodidad-accesible/consejos-para-disfrutar-de-festivales-de-musica-con-ibis.html"
+      },
+      {
+        "titulo": "https://www.camaloon.es/blog/la-lista-definitiva-cosas-que-llevar-a-un-festival",
+        "url": "https://www.camaloon.es/blog/la-lista-definitiva-cosas-que-llevar-a-un-festival"
+      },
+      {
+        "titulo": "Tips para acampar de forma económica en un festival | Lidl",
+        "url": "https://www.lidl.es/c/tips-para-acampar-de-forma-economica-en-un-festival/s10079520"
+      },
+      {
+        "titulo": "Crea el outfit para festivales perfecto. – Capriche",
+        "url": "https://capriche.es/blogs/vestidos/outfit-para-festivales"
+      },
+      {
+        "titulo": "Festival Internacional de Benicàssim (FIB) 2026 - Euro Travelo",
+        "url": "https://eurotravelo.com/es/explora/festival-internacional-de-benicassim-fib"
+      },
+      {
+        "titulo": "FIB Benicàssim 2026 — guide for Valencia visitors",
+        "url": "https://www.valencia-trip.com/guides/fib-benicassim"
+      },
+      {
+        "titulo": "Festival Internacional de Benicassim – Planning Guide",
+        "url": "https://festivalabroad.com/festivals/festival-internacional-de-benicassim/planning"
+      },
+      {
+        "titulo": "Trenes VALENCIA a BENICASSIM desde 5€ con Renfe - Omio",
+        "url": "https://www.omio.es/trenes/valencia/benicasim"
+      },
+      {
+        "titulo": "Festival Benicàssim 2026: dónde se celebra y cómo llegar | Trainline",
+        "url": "https://www.thetrainline.com/es/via/europa/espana/festival-benicassim-como-llegar"
+      },
+      {
+        "titulo": "Amplia habitación cerca del recinto del festival - Casas en alquiler en Coachella, California, Estados Unidos - Airbnb",
+        "url": "https://www.airbnb.com.ec/rooms/12092243"
+      },
+      {
+        "titulo": "Viña Rock 2027 | Alojamiento",
+        "url": "https://www.vina-rock.com/servicios/alojamiento"
+      },
+      {
+        "titulo": "Sónar 2026: Cómo elegir alojamiento y vivir el festival",
+        "url": "https://blog.apartmentbarcelona.com/es/sonar-2026-guia-practica-para-disfrutar-del-festival-barcelona-y-encontrar-tu-alojamiento-ideal"
+      },
+      {
+        "titulo": "La Solar Medellín 2026 | Dónde Hospedarse Cerca del Festival",
+        "url": "https://firstclasshotelmedellin.com/la-solar-festival-medellin-guia-para-asistentes"
+      },
+      {
+        "titulo": "Cuánto cuesta realmente ir a un festival: entradas, viajes y extras | AvaFin España",
+        "url": "https://www.avafin.es/blog/cuanto-cuesta-ir-a-un-festival"
+      }
+    ],
+    "detalle_busquedas": [
+      {
+        "consulta": "¿Cuáles son las condiciones meteorológicas habituales en Benicàssim durante la celebración del festival?",
+        "estado": "ok",
+        "duracion_s": 2.465296121999927,
+        "resultados": 5
+      },
+      {
+        "consulta": "¿Qué artículos se recomienda llevar al festival considerando el clima y la estancia?",
+        "estado": "ok",
+        "duracion_s": 2.700613881999743,
+        "resultados": 5
+      },
+      {
+        "consulta": "¿Cuáles son las opciones de transporte para viajar de Valencia al Festival Internacional de Benicàssim?",
+        "estado": "ok",
+        "duracion_s": 2.4672057520001545,
+        "resultados": 5
+      },
+      {
+        "consulta": "¿Qué alternativas de alojamiento existen en las proximidades del recinto del festival?",
+        "estado": "ok",
+        "duracion_s": 2.8665967589986394,
+        "resultados": 5
+      }
+    ],
+    "investigacion_estado": "completa",
+    "investigacion_parcial": false,
+    "informe": "Para desplazarse de Valencia al Festival Internacional de Benicàssim (FIB), las opciones principales incluyen el tren regional de Renfe, que conecta Valencia con la estación de Benicàssim en aproximadamente 1 hora y 30 minutos, o servicios de autobús lanzadera organizados por el festival. Respecto al alojamiento, se recomienda reservar con antelación, optando por zonas de acampada (a menudo la opción más económica), apartamentos turísticos para mayor comodidad o hoteles en la zona. En cuanto a la preparación, el clima en julio es caluroso, con temperaturas nocturnas que rara vez bajan de los 19°C y diurnas que pueden alcanzar los 30°C. Se sugiere llevar ropa transpirable (algodón o lino), protección solar, sombrero, gafas de sol, calzado cómodo y una mochila pequeña. Aunque el festival se caracteriza por un clima seco, es recomendable llevar una chaqueta ligera o chubasquero por precaución ante cambios meteorológicos.",
+    "no_verificado": [
+      "Precios exactos de los billetes de tren o autobús para la edición actual, ya que varían según la antelación y la temporada.",
+      "Disponibilidad específica de plazas en hoteles o apartamentos para las fechas del festival.",
+      "Previsión meteorológica exacta para los días del evento."
+    ],
+    "evidencia_turno": null,
+    "evidencia_visual": [],
+    "audio_salida": {
+      "bytes": null,
+      "existe": false
+    },
+    "errores": [],
+    "llamadas": {
+      "gemini": 3,
+      "tavily": 4,
+      "tts": 0
+    },
+    "duraciones": {
+      "preparar_entrada": 0.0001189560007333057,
+      "chatbot": 0.8700696369996876,
+      "planificar": 1.176459034999425,
+      "buscar_web": 2.869883833998756,
+      "validar_resultados": 1.9356999473529868e-05,
+      "sintetizar": 3.9005507989986654,
+      "consolidar": 0.00011741799971787259
+    },
+    "duracion_total_s": 8.858222397000645,
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "planificar",
+      "buscar_web",
+      "validar_resultados",
+      "sintetizar",
+      "consolidar"
+    ],
+    "nodos_omitidos": [
+      "herramientas",
+      "investigar",
+      "sintetizar_voz"
+    ]
+  }
+}

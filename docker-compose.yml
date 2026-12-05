@@ -1,0 +1,22 @@
+name: thepower-eventhub-s12
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: eventhub-s12-db
+    environment:
+      POSTGRES_USER: eventhub_s12
+      POSTGRES_PASSWORD: ${POSTGRES_S12_PASSWORD}
+      POSTGRES_DB: eventhub_s12
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - eventhub_s12_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub_s12 -d eventhub_s12"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  eventhub_s12_data:

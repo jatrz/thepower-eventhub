@@ -1,0 +1,353 @@
+{
+  "files": [
+    {
+      "file": "evidencias/s12/audio_entrada_origen.txt",
+      "bytes": 172,
+      "sha256": "23b7f7f74727e7e61b579d3ae3e529aa16585f6ef5de1a84e815e0daed47d71e"
+    },
+    {
+      "file": "evidencias/s12/audio_entrada_sintetico.mp3",
+      "bytes": 19584,
+      "sha256": "8e3d45ced2d01635a614225bbab91d992df8a49924cadb2b210a3b78c0db8362",
+      "browser_decode_without_playback": {
+        "file": "audio_entrada_sintetico.mp3",
+        "duration": 2.448,
+        "frames": 117504,
+        "sampleRate": 48000,
+        "channels": 1
+      }
+    },
+    {
+      "file": "evidencias/s12/audio_respuesta.mp3",
+      "bytes": 369408,
+      "sha256": "1c817b65d86fb675347687b1dfe9a7466704ead7ceb453fd526580e00739f2bf",
+      "browser_decode_without_playback": {
+        "file": "audio_respuesta.mp3",
+        "duration": 46.176,
+        "frames": 2216448,
+        "sampleRate": 48000,
+        "channels": 1
+      }
+    },
+    {
+      "file": "evidencias/s12/capturas/01_entrada_multimodal_y_memoria.png",
+      "bytes": 249047,
+      "sha256": "b8afadf83d0ee179087d330669bbf279f4a1d31f8a8b56092a500345207c3a99",
+      "format": "PNG",
+      "size": [
+        1900,
+        1585
+      ]
+    },
+    {
+      "file": "evidencias/s12/capturas/02_memoria_postgresql.png",
+      "bytes": 97827,
+      "sha256": "6122e1b79509e795bae6d7b0610d0116f94f535ea2a5b8e2741bdfdb3cf23ce6",
+      "format": "PNG",
+      "size": [
+        1900,
+        641
+      ]
+    },
+    {
+      "file": "evidencias/s12/capturas/03_audio_stt_tts.png",
+      "bytes": 184121,
+      "sha256": "0373fb5942e163c0e2fbd86d38297ce7f13486eee4721c4c227234069137142e",
+      "format": "PNG",
+      "size": [
+        1900,
+        1069
+      ]
+    },
+    {
+      "file": "evidencias/s12/capturas/04_deep_research-chat.png",
+      "bytes": 269925,
+      "sha256": "dee10eeaff01a2fa3731c8efdeb7a7308dca3b800e02490af1c02a6a2e4d2162",
+      "format": "PNG",
+      "size": [
+        1900,
+        1283
+      ]
+    },
+    {
+      "file": "evidencias/s12/capturas/04_deep_research-informe.png",
+      "bytes": 188568,
+      "sha256": "51cd47a4d5a9653bfcd4093377e95ae891492c92cdea3afa18d90cca54ace5dd",
+      "format": "PNG",
+      "size": [
+        1900,
+        800
+      ]
+    },
+    {
+      "file": "evidencias/s12/capturas/05_pipeline.png",
+      "bytes": 183227,
+      "sha256": "302cdaa36211c6ef05371b265302545e6f9604c472fba33b7035a7a6d9116e11",
+      "format": "PNG",
+      "size": [
+        1900,
+        1785
+      ],
+      "status": "definitiva, sustituida y revisada visualmente por el usuario"
+    },
+    {
+      "file": "evidencias/s12/cierre_s12.md",
+      "bytes": 15940,
+      "sha256": "afc9a35521e5d28664f6426f92588b3230befc8b04564dd29b43e3f50023389e"
+    },
+    {
+      "file": "evidencias/s12/demostracion_final_recuperada.json",
+      "bytes": 14951,
+      "sha256": "b8ac55292be25ff09f11657004133ed9c8608be7495afad8d3acf1f5352646e7",
+      "json_valid": true
+    },
+    {
+      "file": "evidencias/s12/entrada_ficticia.png",
+      "bytes": 42937,
+      "sha256": "6aba62b99a30079722295ac4d26b9ba5344250488e1cdde1d03215f681b62043",
+      "format": "PNG",
+      "size": [
+        1100,
+        620
+      ]
+    },
+    {
+      "file": "evidencias/s12/fuentes.json",
+      "bytes": 1807,
+      "sha256": "0e48eb697f3c8772d460b0796c1cbc36a2d4766cec04d43a6d6a192a2a50b979",
+      "json_valid": true
+    },
+    {
+      "file": "evidencias/s12/grafo.mmd",
+      "bytes": 1091,
+      "sha256": "6e708fe2b2fe562541ef5f4c518e6aa78d520c4b3b4d99bac3d501bcf4eed695"
+    },
+    {
+      "file": "evidencias/s12/grafo.png",
+      "bytes": 10831,
+      "sha256": "f49a47382361f6fb0ed380d03280f5cf9cff50cdcb60ff3740a7d0bf683be455",
+      "format": "PNG",
+      "size": [
+        528,
+        488
+      ]
+    },
+    {
+      "file": "evidencias/s12/grafo.svg",
+      "bytes": 7866,
+      "sha256": "aadd5a63531076ffff8b421d957b8e9a785929b56ffd8683615bfda8e7605713",
+      "svg_valid": true
+    },
+    {
+      "file": "evidencias/s12/historico/05_pipeline_antes_cierre.png",
+      "bytes": 170704,
+      "sha256": "6f16f27ff1ccca13659adc98ee0e1bf5f7102a0955ddb88901ba37839396e72b",
+      "format": "PNG",
+      "size": [
+        1900,
+        1696
+      ]
+    },
+    {
+      "file": "evidencias/s12/historico/grafo.mmd",
+      "bytes": 1091,
+      "sha256": "6e708fe2b2fe562541ef5f4c518e6aa78d520c4b3b4d99bac3d501bcf4eed695"
+    },
+    {
+      "file": "evidencias/s12/historico/grafo.png",
+      "bytes": 10493,
+      "sha256": "dcdc1acfaf89633e5f35095fbeaf0008946b7623cd2fb701879013f9e8274639",
+      "format": "PNG",
+      "size": [
+        528,
+        488
+      ]
+    },
+    {
+      "file": "evidencias/s12/historico/grafo.svg",
+      "bytes": 5639,
+      "sha256": "849e6d7bbb961e4884b17a69a9e440faf46236fdfd4d68620dc7ddec487e2c5f",
+      "svg_valid": true
+    },
+    {
+      "file": "evidencias/s12/informe_deep_research.md",
+      "bytes": 2737,
+      "sha256": "3d4f4f2f478cf0c53820041e3ba61da58eb67bfb49ddf9352cb91f454628f9cb"
+    },
+    {
+      "file": "evidencias/s12/informe_demostracion_final_recuperada.md",
+      "bytes": 2287,
+      "sha256": "4744703e4fcbfd9e46b70cf4598854aa7d3f35c520762053364a81487035a8b6"
+    },
+    {
+      "file": "evidencias/s12/transcripcion.txt",
+      "bytes": 46,
+      "sha256": "466462557895c876c8e67df80c4da59b1ac61e0886ea805a2acf9418eadcfcda"
+    },
+    {
+      "file": "evidencias/s12/trazas.json",
+      "bytes": 24422,
+      "sha256": "9d4699a32dbe85b1a98229432785b3cdac5ef12a1ea51874142d0e28141e9828",
+      "json_valid": true
+    },
+    {
+      "file": "evidencias/s12/validacion_correccion.json",
+      "bytes": 9283,
+      "sha256": "5256eae385af27b4b756300feb9ef6b03d0b0683821daf893dc6528513fd7603",
+      "json_valid": true
+    },
+    {
+      "file": "evidencias/s12/validacion_resumen.json",
+      "bytes": 26145,
+      "sha256": "c0e7a3d42871d4716966a1289423f036e2287516a9f3526963e78d97da999aa3",
+      "json_valid": true
+    }
+  ],
+  "technical_provenance_matches": {
+    "transcripcion.txt": [
+      "s12-val-c-2c662f3b-428d-4907-bd1e-f978fa6acd5e",
+      "s12-val-c-81041f28-de11-46bf-8003-b34047689148"
+    ],
+    "audio_respuesta.mp3": [
+      "s12-val-c-2c662f3b-428d-4907-bd1e-f978fa6acd5e"
+    ],
+    "informe_deep_research.md": [
+      "s12-val-d-173b0684-f062-4d95-9ec4-1ecb83e9c461"
+    ],
+    "fuentes.json": [
+      "s12-val-d-173b0684-f062-4d95-9ec4-1ecb83e9c461"
+    ]
+  },
+  "first_five_captures_unchanged": {
+    "evidencias/s12/capturas/01_entrada_multimodal_y_memoria.png": true,
+    "evidencias/s12/capturas/02_memoria_postgresql.png": true,
+    "evidencias/s12/capturas/03_audio_stt_tts.png": true,
+    "evidencias/s12/capturas/04_deep_research-chat.png": true,
+    "evidencias/s12/capturas/04_deep_research-informe.png": true
+  },
+  "existing_checkpoints_unchanged": {
+    "s12-08d8846c-1c4d-4721-9f56-06854a6b0c61": true,
+    "s12-1447790c-239d-4544-a2ff-d831921391b5": true,
+    "s12-314183dd-83a3-4fa5-90d3-3b25bb07e623": true,
+    "s12-58a08c13-d6c0-489f-a974-24b650d1f0e6": true,
+    "s12-fbe0249f-6a51-40e5-8f9a-dce2a727a378": true,
+    "s12-pg-3b8e5aeb-7d08-484f-878a-c27464d0bd8c": true,
+    "s12-pg-6522925f-827b-45c6-b06d-c7ccd6e3ed46": true,
+    "s12-pg-77e7858d-ac3f-4307-b229-02dc5565a38c": true,
+    "s12-pg-785235bc-cafc-474b-bbb9-0be4364de0e0": true,
+    "s12-pg-7abcf687-28e3-4db0-b651-c23a59eb2b75": true,
+    "s12-pg-7e2a57c9-24ad-4494-9216-1f2a0cac0619": true,
+    "s12-pg-b5afd789-5b0c-4a9d-8c18-3de2c6fd752c": true,
+    "s12-pg-d7c65ad8-3ae0-4ead-bcb8-7b79f0d86fb2": true,
+    "s12-pg-f340f651-9a33-4927-ba0f-1acb524a4aa9": true,
+    "s12-val-a2-31dc6cc8-f441-48e3-ad7c-e1ac1acdd704": true,
+    "s12-val-a-eventos-faa10241-0495-4d28-a6a3-1647f7cdb722": true,
+    "s12-val-a-f4483a9b-916a-4090-a97b-8a0345125399": true,
+    "s12-val-a-pedido-b71009ae-cbe4-4fed-80e6-953c5bac3b8d": true,
+    "s12-val-b-806665a0-7100-4e7a-8b2e-276bf04a4f11": true,
+    "s12-val-b-f95ac4fb-de16-4d0a-b2bc-4fc58a8412de": true,
+    "s12-val-c-2c662f3b-428d-4907-bd1e-f978fa6acd5e": true,
+    "s12-val-c-81041f28-de11-46bf-8003-b34047689148": true,
+    "s12-val-d-173b0684-f062-4d95-9ec4-1ecb83e9c461": true
+  },
+  "new_offline_test_threads": [
+    "s12-pg-040a6bd8-d758-45ac-ba4f-16d7dfdf2b5e",
+    "s12-pg-0f6e2b37-e503-4421-84dd-1ceb31216a3d",
+    "s12-pg-7e856a23-6b91-434f-8c8b-c2bf67dd8743",
+    "s12-pg-ba3e4d3f-f70b-4e35-9457-e78fd4c81ae2",
+    "s12-pg-d686c1e2-274e-447e-8d8a-b8800c241b57"
+  ],
+  "compiled_mermaid_assets_equal": true,
+  "git": {
+    "status_provenance": "Instantánea de la auditoría anterior, previa al staging del cierre documental.",
+    "branch": "feat/multimodal-deep-research",
+    "head": "6b0fb15",
+    "base_main": "2dafc3e76f3a2b28806668a1254c9255943d34f2",
+    "ahead_main": "3",
+    "status": [
+      "M .env.example",
+      " M .gitignore",
+      " M README.md",
+      " D evidencias/langfuseysmith_ENTREGABLE.pdf",
+      " D evidencias/s6_comparativa_langfuse_langsmith.png",
+      " D evidencias/s6_dataset_langfuse_12.png",
+      " D evidencias/s6_dataset_langfuse_comparativa_prompts.png",
+      " D evidencias/s6_dataset_langfuse_evaluacion_v1.png",
+      " D evidencias/s6_dataset_langfuse_evaluacion_v2.png",
+      " D evidencias/s6_dataset_langsmith_12.png",
+      " D evidencias/s6_dataset_langsmith_evaluacion_v1.png",
+      " D evidencias/s6_dataset_langsmith_evaluacion_v2.png",
+      " D evidencias/s6_langfuse_conversacion.png",
+      " D evidencias/s6_langfuse_prompt_management_v1.png",
+      " D evidencias/s6_langfuse_prompt_management_v2.png",
+      " D evidencias/s6_langfuse_prompt_v1.png",
+      " D evidencias/s6_langfuse_prompt_v2.png",
+      " D evidencias/s6_langfuse_traza.png",
+      " D evidencias/s6_langsmith_traza.png",
+      " D evidencias/v1_diagrama.png",
+      " D evidencias/v1_pruebas.png",
+      " D evidencias/v2_conversacion.png",
+      " D evidencias/v3_memoria.png",
+      " D evidencias/v3_postgres_guardar.png",
+      " D evidencias/v3_postgres_recuperar.png",
+      " D evidencias/v4_conversacion.png",
+      " D evidencias/v4_diagrama.png",
+      " M graphs/v2_chatbot.py",
+      " M graphs/v3_postgres.py",
+      " M observability/evaluacion.py",
+      " M observability/langfuse_tracing.py",
+      " M observability/langsmith_eval.py",
+      " M observability/prompts.py",
+      " M requirements.txt",
+      "?? diagrams/s12_graph.mmd",
+      "?? docker-compose.yml",
+      "?? evidencias/s12/",
+      "?? evidencias/s5/",
+      "?? evidencias/s6/",
+      "?? graphs/s12/",
+      "?? multimodal/",
+      "?? tests/conftest.py",
+      "?? tests/soporte_s12.py",
+      "?? tests/test_s12.py",
+      "?? tests/test_s12_ui.py",
+      "?? tools/busqueda_web.py",
+      "?? ui/"
+    ],
+    "candidate_files_scanned": 115
+  },
+  "audit": {
+    "secret_matches": [],
+    "ignored": {
+      ".env": true,
+      ".env2": true,
+      ".venv/": true,
+      "var/": true,
+      ".pytest_cache/": true,
+      "ui/__pycache__/": true,
+      "evidencias/s12/validacion_tema/": true
+    },
+    "rag_source_dependencies": [],
+    "postgres_local_5436": true,
+    "postgres_independent": true,
+    "adc_not_copied": true
+  },
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "3",
+    "tests": "73",
+    "time": "36.719",
+    "timestamp": "2026-12-05T10:18:33.158851+01:00"
+  },
+  "wall_time_revalidation_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "39",
+    "time": "36.495",
+    "timestamp": "2026-12-05T10:47:39.955569+01:00"
+  },
+  "capture05_changed": true
+}

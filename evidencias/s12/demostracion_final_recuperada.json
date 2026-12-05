@@ -1,0 +1,376 @@
+{
+  "thread_id": "s12-1447790c-239d-4544-a2ff-d831921391b5",
+  "origen": "Checkpoint existente; lectura sin ejecutar el grafo.",
+  "consulta": "Cómo llegar al FIB Benicàssim desde Valencia en transporte público, opciones de alojamiento cerca del recinto, presupuesto aproximado y recomendaciones de equipaje según el clima de Benicàssim en julio.",
+  "turno": 1,
+  "subpreguntas": [
+    "¿Qué opciones de transporte público existen para viajar de Valencia a Benicàssim?",
+    "¿Qué alternativas de alojamiento se encuentran cerca del recinto del FIB?",
+    "¿Cuál es el presupuesto aproximado para asistir al festival?",
+    "¿Qué recomendaciones de equipaje son adecuadas para el clima de Benicàssim en julio?"
+  ],
+  "detalle_busquedas": [
+    {
+      "consulta": "¿Qué opciones de transporte público existen para viajar de Valencia a Benicàssim?",
+      "estado": "ok",
+      "duracion_s": 0.8669313760001387,
+      "resultados": 5
+    },
+    {
+      "consulta": "¿Qué alternativas de alojamiento se encuentran cerca del recinto del FIB?",
+      "estado": "ok",
+      "duracion_s": 1.779420599000332,
+      "resultados": 5
+    },
+    {
+      "consulta": "¿Qué recomendaciones de equipaje son adecuadas para el clima de Benicàssim en julio?",
+      "estado": "ok",
+      "duracion_s": 0.834012779999739,
+      "resultados": 5
+    },
+    {
+      "consulta": "¿Cuál es el presupuesto aproximado para asistir al festival?",
+      "estado": "ok",
+      "duracion_s": 1.460259529999803,
+      "resultados": 5
+    }
+  ],
+  "fuentes_recuperadas": [
+    {
+      "titulo": "VALENCIA to BENICASSIM from $7 (€6) - Train, Bus, Flight or Ferry with Omio",
+      "url": "https://www.omio.com/travel/valencia/benicassim"
+    },
+    {
+      "titulo": "Trenes VALENCIA a BENICASSIM desde 6 € con Renfe - Omio",
+      "url": "https://www.omio.es/trenes/valencia/benicasim"
+    },
+    {
+      "titulo": "Bus a Benicassim | Autobuses Benicassim | Trainline",
+      "url": "https://www.thetrainline.com/es/destinos-autobus/benicassim"
+    },
+    {
+      "titulo": "Trenes BENICASSIM a VALENCIA desde 6€ con Renfe - Omio",
+      "url": "https://www.omio.es/trenes/benicasim/valencia"
+    },
+    {
+      "titulo": "Bus Valencia Benicàssim: Tickets ab 8,10 € | Virail",
+      "url": "https://www.virail.de/bus-valencia-benicassim"
+    },
+    {
+      "titulo": "Hoteles en Benicasim, España cerca de FIB | www.trivago.es",
+      "url": "https://www.trivago.es/es/opr/hoteles-cerca-de-fib?search=500-3082668"
+    },
+    {
+      "titulo": "Feria Internacional Industrial de Bogotá (FIB) 2026: Fechas y guía para asistir - Mirador Del Recuerdo Blogs",
+      "url": "https://blog.miradordelrecuerdo.com/hotel/generales/eventos/feria-internacional-industrial-de-bogota-fib-2026-fechas-y-guia-para-asistir"
+    },
+    {
+      "titulo": "FIB 2026 Benicàssim — Fechas, cartel y guía completa del festival",
+      "url": "https://www.vibescarpool.com/es/festivales/fib-2026-benicassim"
+    },
+    {
+      "titulo": "Allotjament - FIB Benicàssim",
+      "url": "https://fiberfib.com/ca/serveis-2/allotjament-2"
+    },
+    {
+      "titulo": "Servicios - FIB Benicàssim",
+      "url": "https://fiberfib.com?p=17324"
+    },
+    {
+      "titulo": "Benicassim Festival (FIB) – Planning Guide",
+      "url": "https://festivalabroad.com/festivals/benicassim-festival-(fib)/planning"
+    },
+    {
+      "titulo": "Benicassim Festival 2026 Guide for First-Timers - Stoked to Travel",
+      "url": "https://www.stokedtotravel.com/benicassim-festival-guide#comment-312"
+    },
+    {
+      "titulo": "Benicàssim: guida completa per organizzare un viaggio perfetto tra mare, natura e festival - Spagna Vacanze .IT",
+      "url": "https://www.spagnavacanze.it?p=3060"
+    },
+    {
+      "titulo": "✅ Qué llevar en la maleta para España y Portugal 🇪🇸🇵🇹 ¡Evita estos errores! #341",
+      "url": "https://www.youtube.com/watch?v=h1rLr5A0Dbc"
+    },
+    {
+      "titulo": "50 recomendaciones para viajeros: lo que debes llevar en tu maleta",
+      "url": "https://www.iatiglobal.com/co/blog/recomendaciones-para-viajeros"
+    },
+    {
+      "titulo": "Cuánto cuesta realmente ir a un festival: entradas, viajes y extras | AvaFin España",
+      "url": "https://www.avafin.es/blog/cuanto-cuesta-ir-a-un-festival"
+    },
+    {
+      "titulo": "Cómo organizar un festival: método eficaz y pasos a seguir",
+      "url": "https://www.allumee.com/es/organizacion-de-festivales-el-metodo-eficaz-para-el-exito-en-cada-etapa"
+    },
+    {
+      "titulo": "Lo que cuesta ir a Coachella 2026 desde España: hasta 3.500 euros para asistir al festival de moda - Libertad Digital - Cultura",
+      "url": "https://www.libertaddigital.com/cultura/musica/2026-04-09/lo-que-cuesta-ir-a-coachella-2026-desde-espana-hasta-3-500-euros-para-asistir-al-festival-de-moda-7385672"
+    },
+    {
+      "titulo": "La guía definitiva de 2025 para crear y gestionar el presupuesto de tu festival | Ticket Fairy Promoter Blog",
+      "url": "https://www.ticketfairy.com/es/blog/la-guia-definitiva-de-2025-para-crear-y-gestionar-el-presupuesto-de-tu-festival"
+    },
+    {
+      "titulo": "¿Cuánto debe ser el presupuesto para asistir al Festival Vallenato 2025? - ELHERALDO.CO",
+      "url": "https://elheraldo.co/entretenimiento/2025/01/18/cuanto-debe-ser-el-presupuesto-para-asistir-al-festival-vallenato-2025"
+    }
+  ],
+  "fuentes_utilizadas": [
+    {
+      "titulo": "VALENCIA to BENICASSIM from $7 (€6) - Train, Bus, Flight or Ferry with Omio",
+      "url": "https://www.omio.com/travel/valencia/benicassim"
+    },
+    {
+      "titulo": "Trenes VALENCIA a BENICASSIM desde 6 € con Renfe - Omio",
+      "url": "https://www.omio.es/trenes/valencia/benicasim"
+    },
+    {
+      "titulo": "FIB 2026 Benicàssim — Fechas, cartel y guía completa del festival",
+      "url": "https://www.vibescarpool.com/es/festivales/fib-2026-benicassim"
+    },
+    {
+      "titulo": "Allotjament - FIB Benicàssim",
+      "url": "https://fiberfib.com/ca/serveis-2/allotjament-2"
+    },
+    {
+      "titulo": "Servicios - FIB Benicàssim",
+      "url": "https://fiberfib.com?p=17324"
+    },
+    {
+      "titulo": "Benicassim Festival (FIB) – Planning Guide",
+      "url": "https://festivalabroad.com/festivals/benicassim-festival-(fib)/planning"
+    },
+    {
+      "titulo": "Cuánto cuesta realmente ir a un festival: entradas, viajes y extras | AvaFin España",
+      "url": "https://www.avafin.es/blog/cuanto-cuesta-ir-a-un-festival"
+    }
+  ],
+  "no_verificado": [
+    "Precios exactos de las entradas para la próxima edición del FIB",
+    "Disponibilidad hotelera específica para fechas concretas",
+    "Coste exacto del transporte público para la próxima edición"
+  ],
+  "estado": "completa",
+  "traza_original_checkpoint": {
+    "modalidad": "texto",
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "planificar",
+      "buscar_web",
+      "validar_resultados",
+      "sintetizar",
+      "consolidar"
+    ],
+    "nodos": [
+      {
+        "nombre": "preparar_entrada",
+        "orden": 1,
+        "duracion_s": 0.00020644699998229044
+      },
+      {
+        "nombre": "chatbot",
+        "orden": 2,
+        "duracion_s": 1.1004866500002208
+      },
+      {
+        "nombre": "planificar",
+        "orden": 3,
+        "duracion_s": 1.178054376000091
+      },
+      {
+        "nombre": "buscar_web",
+        "orden": 4,
+        "duracion_s": 1.7861927639996793
+      },
+      {
+        "nombre": "validar_resultados",
+        "orden": 5,
+        "duracion_s": 3.509899988785037e-05
+      },
+      {
+        "nombre": "sintetizar",
+        "orden": 6,
+        "duracion_s": 2.745471232
+      },
+      {
+        "nombre": "consolidar",
+        "orden": 7,
+        "duracion_s": 0.00023466799984817044
+      }
+    ],
+    "nodos_omitidos": [
+      "herramientas",
+      "investigar",
+      "sintetizar_voz"
+    ],
+    "duraciones": {
+      "preparar_entrada": 0.00020644699998229044,
+      "chatbot": 1.1004866500002208,
+      "planificar": 1.178054376000091,
+      "buscar_web": 1.7861927639996793,
+      "validar_resultados": 3.509899988785037e-05,
+      "sintetizar": 2.745471232,
+      "consolidar": 0.00023466799984817044
+    },
+    "duracion_busqueda_pared_s": 1.7858275309999954,
+    "duracion_busqueda_suma_s": 4.940624285000013,
+    "llamadas": {
+      "gemini": 3,
+      "tavily": 4,
+      "tts": 0
+    },
+    "herramientas": [],
+    "errores": [],
+    "parcial": false,
+    "investigacion_estado": "completa",
+    "subpreguntas": [
+      "¿Qué opciones de transporte público existen para viajar de Valencia a Benicàssim?",
+      "¿Qué alternativas de alojamiento se encuentran cerca del recinto del FIB?",
+      "¿Cuál es el presupuesto aproximado para asistir al festival?",
+      "¿Qué recomendaciones de equipaje son adecuadas para el clima de Benicàssim en julio?"
+    ],
+    "fuentes_utilizadas": [
+      {
+        "titulo": "VALENCIA to BENICASSIM from $7 (€6) - Train, Bus, Flight or Ferry with Omio",
+        "url": "https://www.omio.com/travel/valencia/benicassim"
+      },
+      {
+        "titulo": "Trenes VALENCIA a BENICASSIM desde 6 € con Renfe - Omio",
+        "url": "https://www.omio.es/trenes/valencia/benicasim"
+      },
+      {
+        "titulo": "FIB 2026 Benicàssim — Fechas, cartel y guía completa del festival",
+        "url": "https://www.vibescarpool.com/es/festivales/fib-2026-benicassim"
+      },
+      {
+        "titulo": "Allotjament - FIB Benicàssim",
+        "url": "https://fiberfib.com/ca/serveis-2/allotjament-2"
+      },
+      {
+        "titulo": "Servicios - FIB Benicàssim",
+        "url": "https://fiberfib.com?p=17324"
+      },
+      {
+        "titulo": "Benicassim Festival (FIB) – Planning Guide",
+        "url": "https://festivalabroad.com/festivals/benicassim-festival-(fib)/planning"
+      },
+      {
+        "titulo": "Cuánto cuesta realmente ir a un festival: entradas, viajes y extras | AvaFin España",
+        "url": "https://www.avafin.es/blog/cuanto-cuesta-ir-a-un-festival"
+      }
+    ],
+    "fuentes_recuperadas": [
+      {
+        "titulo": "VALENCIA to BENICASSIM from $7 (€6) - Train, Bus, Flight or Ferry with Omio",
+        "url": "https://www.omio.com/travel/valencia/benicassim"
+      },
+      {
+        "titulo": "Trenes VALENCIA a BENICASSIM desde 6 € con Renfe - Omio",
+        "url": "https://www.omio.es/trenes/valencia/benicasim"
+      },
+      {
+        "titulo": "Bus a Benicassim | Autobuses Benicassim | Trainline",
+        "url": "https://www.thetrainline.com/es/destinos-autobus/benicassim"
+      },
+      {
+        "titulo": "Trenes BENICASSIM a VALENCIA desde 6€ con Renfe - Omio",
+        "url": "https://www.omio.es/trenes/benicasim/valencia"
+      },
+      {
+        "titulo": "Bus Valencia Benicàssim: Tickets ab 8,10 € | Virail",
+        "url": "https://www.virail.de/bus-valencia-benicassim"
+      },
+      {
+        "titulo": "Hoteles en Benicasim, España cerca de FIB | www.trivago.es",
+        "url": "https://www.trivago.es/es/opr/hoteles-cerca-de-fib?search=500-3082668"
+      },
+      {
+        "titulo": "Feria Internacional Industrial de Bogotá (FIB) 2026: Fechas y guía para asistir - Mirador Del Recuerdo Blogs",
+        "url": "https://blog.miradordelrecuerdo.com/hotel/generales/eventos/feria-internacional-industrial-de-bogota-fib-2026-fechas-y-guia-para-asistir"
+      },
+      {
+        "titulo": "FIB 2026 Benicàssim — Fechas, cartel y guía completa del festival",
+        "url": "https://www.vibescarpool.com/es/festivales/fib-2026-benicassim"
+      },
+      {
+        "titulo": "Allotjament - FIB Benicàssim",
+        "url": "https://fiberfib.com/ca/serveis-2/allotjament-2"
+      },
+      {
+        "titulo": "Servicios - FIB Benicàssim",
+        "url": "https://fiberfib.com?p=17324"
+      },
+      {
+        "titulo": "Benicassim Festival (FIB) – Planning Guide",
+        "url": "https://festivalabroad.com/festivals/benicassim-festival-(fib)/planning"
+      },
+      {
+        "titulo": "Benicassim Festival 2026 Guide for First-Timers - Stoked to Travel",
+        "url": "https://www.stokedtotravel.com/benicassim-festival-guide#comment-312"
+      },
+      {
+        "titulo": "Benicàssim: guida completa per organizzare un viaggio perfetto tra mare, natura e festival - Spagna Vacanze .IT",
+        "url": "https://www.spagnavacanze.it?p=3060"
+      },
+      {
+        "titulo": "✅ Qué llevar en la maleta para España y Portugal 🇪🇸🇵🇹 ¡Evita estos errores! #341",
+        "url": "https://www.youtube.com/watch?v=h1rLr5A0Dbc"
+      },
+      {
+        "titulo": "50 recomendaciones para viajeros: lo que debes llevar en tu maleta",
+        "url": "https://www.iatiglobal.com/co/blog/recomendaciones-para-viajeros"
+      },
+      {
+        "titulo": "Cuánto cuesta realmente ir a un festival: entradas, viajes y extras | AvaFin España",
+        "url": "https://www.avafin.es/blog/cuanto-cuesta-ir-a-un-festival"
+      },
+      {
+        "titulo": "Cómo organizar un festival: método eficaz y pasos a seguir",
+        "url": "https://www.allumee.com/es/organizacion-de-festivales-el-metodo-eficaz-para-el-exito-en-cada-etapa"
+      },
+      {
+        "titulo": "Lo que cuesta ir a Coachella 2026 desde España: hasta 3.500 euros para asistir al festival de moda - Libertad Digital - Cultura",
+        "url": "https://www.libertaddigital.com/cultura/musica/2026-04-09/lo-que-cuesta-ir-a-coachella-2026-desde-espana-hasta-3-500-euros-para-asistir-al-festival-de-moda-7385672"
+      },
+      {
+        "titulo": "La guía definitiva de 2025 para crear y gestionar el presupuesto de tu festival | Ticket Fairy Promoter Blog",
+        "url": "https://www.ticketfairy.com/es/blog/la-guia-definitiva-de-2025-para-crear-y-gestionar-el-presupuesto-de-tu-festival"
+      },
+      {
+        "titulo": "¿Cuánto debe ser el presupuesto para asistir al Festival Vallenato 2025? - ELHERALDO.CO",
+        "url": "https://elheraldo.co/entretenimiento/2025/01/18/cuanto-debe-ser-el-presupuesto-para-asistir-al-festival-vallenato-2025"
+      }
+    ]
+  },
+  "presentacion_corregida": {
+    "ruta": [
+      "preparar_entrada",
+      "chatbot",
+      "investigar",
+      "planificar",
+      "buscar_web",
+      "validar_resultados",
+      "sintetizar",
+      "consolidar"
+    ],
+    "nodos_omitidos": [
+      "herramientas",
+      "sintetizar_voz"
+    ],
+    "duraciones_medidas": {
+      "preparar_entrada": 0.00020644699998229044,
+      "chatbot": 1.1004866500002208,
+      "planificar": 1.178054376000091,
+      "buscar_web": 1.7861927639996793,
+      "validar_resultados": 3.509899988785037e-05,
+      "sintetizar": 2.745471232,
+      "consolidar": 0.00023466799984817044
+    }
+  },
+  "tiempo_pared_checkpoint_s": null,
+  "tiempo_pared_captura_original_s": 6.93,
+  "origen_6_93": "Valor redondeado visible en 04_deep_research-informe.png; no reconstruido ni escrito en PostgreSQL."
+}

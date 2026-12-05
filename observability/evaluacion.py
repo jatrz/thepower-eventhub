@@ -20,7 +20,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from graphs.v2_chatbot import ErrorConfiguracion
+from graphs.v2_chatbot import ErrorConfiguracion, cargar_entorno_historico
 from observability.dataset import NOMBRE_DATASET, publicar_dataset
 
 EXPERIMENTO_V1 = "eventhub-v1"
@@ -225,6 +225,7 @@ def recomendar(version_1: dict[str, Any], version_2: dict[str, Any]) -> str:
 
 def ejecutar_experimentos() -> dict[str, Any]:
     """Publica el dataset si falta y evalúa las dos versiones con los mismos 12 casos."""
+    cargar_entorno_historico()
     from langfuse import get_client
 
     from observability.config import langfuse_esta_configurado, preparar_entorno_langfuse

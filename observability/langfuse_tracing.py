@@ -18,6 +18,7 @@ from openai import OpenAIError
 
 from graphs.v2_chatbot import (
     ErrorConfiguracion,
+    cargar_entorno_historico,
     interpretar_error_api,
     leer_configuracion,
 )
@@ -196,6 +197,7 @@ def _argumento_version(argv: list[str]) -> int | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    cargar_entorno_historico()
     if not langfuse_esta_configurado():
         print(
             "Langfuse no está configurado. "
